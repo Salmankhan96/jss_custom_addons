@@ -1,3 +1,4 @@
+$o-community-color: #007bff;
 
 .o_web_client {
 
@@ -189,8 +190,13 @@
 }
 
 .o_form_sheet_bg {
-    background-color:#89d3a4;
-    }
+    background-color: #f5f5f5 !important;
+}
+
+.o_form_sheet {
+    border-radius: 12px !important;
+    margin-bottom: 10px !important;
+}
 
 .nav-link {
     color:black;
@@ -216,7 +222,3 @@ a {
     color:black !important;
     }
 
-.o_form_sheet{
-    border-radius:19px !important;
-    margin-bottom:10px !important;
-    }
