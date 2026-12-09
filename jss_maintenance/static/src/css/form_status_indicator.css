@@ -1,0 +1,106 @@
+/* =========================================
+   SAVE & DISCARD - SAME HEIGHT AS NEW
+   ========================================= */
+
+.o_form_status_indicator .o_form_button_save,
+.o_form_status_indicator .o_form_button_cancel {
+    height: 28px !important;
+    min-height: 34px !important;
+    max-height: 44px !important;
+
+    /* Keep width automatic */
+    width: auto !important;
+    min-width: 0 !important;
+
+    /* Control vertical size */
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+
+    box-sizing: border-box !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    line-height: 1 !important;
+}
+
+
+/* =========================================
+   SAVE
+   ========================================= */
+
+.o_form_status_indicator .o_form_button_save {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+
+    background-color: #e7f1ff !important;
+    color: #0d6efd !important;
+
+    border: 1px solid #b6d4fe !important;
+    border-radius: 6px !important;
+
+    margin-left: 10px !important;
+    margin-right: 8px !important;
+
+    transition: all 0.2s ease-in-out;
+}
+
+.o_form_status_indicator .o_form_button_save i {
+    font-size: 14px !important;
+    line-height: 1 !important;
+}
+
+.o_form_status_indicator .jss_save_text {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    margin-left: 5px !important;
+    line-height: 1 !important;
+}
+
+
+/* Save Hover */
+.o_form_status_indicator .o_form_button_save:hover {
+    background-color: #0d6efd !important;
+    color: #ffffff !important;
+    border-color: #0d6efd !important;
+
+    box-shadow: 0 3px 8px rgba(13, 110, 253, 0.25);
+}
+
+
+/* =========================================
+   DISCARD
+   ========================================= */
+
+.o_form_status_indicator .o_form_button_cancel {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+
+    background-color: #f8f9fa !important;
+    color: #6c757d !important;
+
+    border: 1px solid #dee2e6 !important;
+    border-radius: 6px !important;
+
+    margin-left: 8px !important;
+
+    transition: all 0.2s ease-in-out;
+}
+
+.o_form_status_indicator .jss_discard_text {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    margin-left: 5px !important;
+    line-height: 1 !important;
+}
+
+
+/* Discard Hover */
+.o_form_status_indicator .o_form_button_cancel:hover {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+    border-color: #dc3545 !important;
+
+    box-shadow: 0 3px 8px rgba(220, 53, 69, 0.25);
+}

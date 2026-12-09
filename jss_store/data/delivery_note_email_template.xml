@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="email_template_delivery_note" model="mail.template">
+
+        <field name="name">Delivery Note - Invoice Request</field>
+
+        <field name="model_id" ref="jss_store.model_delivery_note"/>
+
+        <!-- Email Configuration -->
+        <field name="email_from">mdizhansalmani@gmail.com</field>
+
+        <field name="email_to">salmancse412@gmail.com</field>
+
+        <field name="subject">Delivery Note Generated - {{ object.delivery_no }}</field>
+
+        <!-- Automatically Attach Delivery Note PDF -->
+        <field name="report_template_ids"
+               eval="[(4, ref('jss_store.action_report_delivery_note'))]"/>
+
+        <!-- Email Body -->
+        <field name="body_html" type="html">
+
+            <div style="margin: 0; padding: 0; background-color: #f4f6f9; font-family: Arial, Helvetica, sans-serif;">
+
+                <table style="width: 100%; border-collapse: collapse; background-color: #f4f6f9; padding: 20px;">
+
+                    <tr>
+                        <td align="center" style="padding: 25px 10px;">
+
+                            <table style="width: 650px; max-width: 100%; background-color: #ffffff; border-collapse: collapse; border: 1px solid #e5e7eb;">
+
+                                <!-- Header -->
+                                <tr>
+                                    <td style="background-color: #243b53; padding: 25px 30px; color: #ffffff;">
+
+                                        <h2 style="margin: 0; font-size: 22px; font-weight: 600;color:white;">
+                                            <t t-out="object.company_id.name"/>
+                                        </h2>
+
+                                        <p style="margin: 8px 0 0; font-size: 13px; color: #d9e2ec;">
+                                            Delivery Note Notification
+                                        </p>
+
+                                    </td>
+                                </tr>
+
+                                <!-- Main Content -->
+                                <tr>
+                                    <td style="padding: 30px; color: #333333;">
+
+                                        <p style="font-size: 15px; margin-top: 0;">
+                                            Dear
+                                            <strong>
+                                                <t t-out="object.partner_id.name"/>
+                                            </strong>,
+                                        </p>
+
+                                        <p style="font-size: 14px; line-height: 1.8; color: #555555;">
+                                            We are pleased to inform you that the
+                                            <strong>Delivery Note</strong> for the
+                                            following Work Order has been successfully
+                                            generated.
+                                        </p>
+
+                                        <p style="font-size: 14px; line-height: 1.8; color: #555555;">
+                                            Please find the Delivery Note PDF attached
+                                            to this email for your reference.
+                                        </p>
+
+                                        <!-- Details Heading -->
+                                        <h3 style="font-size: 16px; color: #243b53; margin-top: 25px; margin-bottom: 12px;">
+                                            Delivery Note Details
+                                        </h3>
+
+                                        <!-- Details Table -->
+                                        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+
+                                            <tbody>
+
+                                                <tr>
+                                                    <td style="width: 38%; padding: 12px; border: 1px solid #e5e7eb; background-color: #f3f6f9;">
+                                                        <strong>Delivery Note No.</strong>
+                                                    </td>
+
+                                                    <td style="padding: 12px; border: 1px solid #e5e7eb;">
+                                                        <strong style="color: #243b53;">
+                                                            <t t-out="object.delivery_no"/>
+                                                        </strong>
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td style="padding: 12px; border: 1px solid #e5e7eb; background-color: #f3f6f9;">
+                                                        <strong>Delivery Date</strong>
+                                                    </td>
+
+                                                   <td style="padding: 12px; border: 1px solid #e5e7eb;">
+                                                        <span t-field="object.date"
+                                                              t-options='{"widget": "date", "format": "dd/MM/yyyy"}'/>
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td style="padding: 12px; border: 1px solid #e5e7eb; background-color: #f3f6f9;">
+                                                        <strong>Work Order No.</strong>
+                                                    </td>
+
+                                                    <td style="padding: 12px; border: 1px solid #e5e7eb;">
+
+                                                        <t t-foreach="object.work_order_ids" t-as="work_order">
+
+                                                            <span>
+                                                                <t t-out="work_order.display_name"/>
+                                                            </span>
+
+                                                            <br/>
+
+                                                        </t>
+
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td style="padding: 12px; border: 1px solid #e5e7eb; background-color: #f3f6f9;">
+                                                        <strong>Customer</strong>
+                                                    </td>
+
+                                                    <td style="padding: 12px; border: 1px solid #e5e7eb;">
+                                                        <t t-out="object.partner_id.name"/>
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+
+                                        </table>
+
+                                        <!-- Invoice Request -->
+                                        <div style="margin-top: 25px; padding: 18px; background-color: #f0f7ff; border-left: 4px solid #2878b5;">
+
+                                            <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #334e68;">
+
+                                                <strong>Action Required:</strong>
+
+                                                <br/>
+
+                                                Kindly review the attached Delivery Note
+                                                and proceed with the necessary invoice
+                                                generation against the above-mentioned
+                                                Work Order(s) at your earliest convenience.
+
+                                            </p>
+
+                                        </div>
+
+                                        <p style="font-size: 14px; line-height: 1.8; color: #555555; margin-top: 25px;">
+                                            Should you require any additional information
+                                            or clarification, please feel free to contact us.
+                                        </p>
+
+                                        <p style="font-size: 14px; color: #555555;">
+                                            Thank you for your cooperation and continued support.
+                                        </p>
+
+                                        <!-- Signature -->
+                                        <p style="margin-top: 30px; font-size: 14px; color: #555555;">
+                                            Best Regards,
+                                            <br/>
+                                            <strong style="font-size: 15px; color: #243b53;">
+                                                <t t-out="object.company_id.name"/>
+                                            </strong>
+                                            <br/>
+
+                                            <t t-if="object.company_id.email">
+                                                <t t-out="object.company_id.email"/>
+                                                <br/>
+                                            </t>
+
+                                            <t t-if="object.company_id.phone">
+                                                <t t-out="object.company_id.phone"/>
+                                            </t>
+                                        </p>
+
+                                    </td>
+                                </tr>
+
+                                <!-- Footer -->
+                                <tr>
+                                    <td style="background-color: #243b53; padding: 15px; text-align: center;">
+
+                                        <p style="margin: 0; font-size: 12px; color: #d9e2ec;">
+                                            This is an automatically generated email.
+                                            Please do not reply directly to this message.
+                                        </p>
+
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </field>
+
+        <field name="auto_delete" eval="False"/>
+
+    </record>
+
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Work Order Report Action -->
+    <record id="action_report_jss_work_order" model="ir.actions.report">
+        <field name="name">JSS Work Order</field>
+        <field name="model">jss.work.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">jss_maintenance.jss_work_order_report</field>
+        <field name="report_file">jss_maintenance.jss_work_order_report</field>
+        <field name="binding_type">report</field>
+    </record>
+
+
+        <!-- CA FORM1 Landscape Paper Format -->
+    <record id="paperformat_ca_form1_landscape" model="report.paperformat">
+        <field name="name">CA FORM1 Landscape</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- CA FORM1 Report Action -->
+    <record id="action_report_ca_form1" model="ir.actions.report">
+        <field name="name">CA FORM1</field>
+        <field name="model">ca.form1</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">jss_maintenance.report_ca_form1</field>
+        <field name="report_file">jss_maintenance.report_ca_form1</field>
+        <field name="binding_type">report</field>
+
+            <!-- Landscape Paper Format -->
+        <field name="paperformat_id" ref="paperformat_ca_form1_landscape"/>
+    </record>
+
+
+
+      <!-- SHOP Report Action -->
+    <record id="action_report_shop_report" model="ir.actions.report">
+        <field name="name">Shop Report</field>
+        <field name="model">shop.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">jss_maintenance.report_shop_report_document</field>
+        <field name="report_file">jss_maintenance.report_shop_report_document</field>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

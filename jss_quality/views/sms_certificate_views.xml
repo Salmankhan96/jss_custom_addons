@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_sms_certificate_list" model="ir.ui.view">
+        <field name="name">sms.certificate.list</field>
+        <field name="model">jss.sms.certificate</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="designation"/>
+                <field name="completion_date"/>
+                <field name="sms_issue_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sms_certificate_form" model="ir.ui.view">
+        <field name="name">sms.certificate.form</field>
+        <field name="model">jss.sms.certificate</field>
+        <field name="arch" type="xml">
+            <form string="SMS Certificate">
+
+                <header>
+                    <button name="action_print_certificate"
+                            string="Print Certificate"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Employee Information">
+                            <field name="employee_id"/>
+                            <field name="designation"/>
+                        </group>
+
+                        <group string="Training Information">
+                            <field name="completion_date"/>
+                            <field name="sms_issue_date"/>
+                        </group>
+                    </group>
+
+
+                    <group string="Authorized Signatories">
+                        <group>
+                            <field name="safety_manager"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sms_certificate" model="ir.actions.act_window">
+        <field name="name">SMS Certificates</field>
+        <field name="res_model">jss.sms.certificate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+     <menuitem id="menu_sms_certificate"
+              name="SMS Certificates"
+              parent="menu_training_certificate"
+              action="action_sms_certificate"
+              sequence="11"/>
+
+
+</odoo>

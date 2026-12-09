@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- Hide Store Reporting -->
+    <record id="stock.menu_warehouse_report" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <!-- Hide Store Configuration -->
+<!--    <record id="stock.menu_stock_config_settings" model="ir.ui.menu">-->
+<!--        <field name="active" eval="False"/>-->
+<!--    </record>-->
+
+<!--     Hide Store Operation -->
+    <record id="stock.menu_stock_warehouse_mgmt" model="ir.ui.menu">
+        <field name="name">Goods Information</field>
+    </record>
+
+  <!-- Hide Overview -->
+    <record id="stock.stock_picking_type_menu" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+<!--    Hide invoicing menu-->
+     <record id="account.menu_finance" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Hide Scrap -->
+    <record id="stock.menu_stock_scrap" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Deliveries -> Material Issue -->
+    <record id="stock.out_picking" model="ir.ui.menu">
+       <field name="name">Material Issue</field>
+    </record>
+    <record id="stock.action_picking_tree_outgoing" model="ir.actions.act_window">
+        <field name="name">Material Issue</field>
+    </record>
+
+
+     <!-- Hide Replenish -->
+    <record id="stock.menu_reordering_rules_replenish" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+     <!-- Hide Physical Adjustment -->
+    <record id="stock.menu_action_inventory_tree" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Hide Procurement: run scheduler -->
+    <record id="stock.menu_procurement_compute" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Rename Inventory main menu to Store -->
+    <record id="stock.menu_stock_root" model="ir.ui.menu">
+        <field name="name">Store</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system'),ref('jss_maintenance.store_user')])]"/>
+    </record>
+
+       <!-- Products menu → Part Master -->
+    <record id="stock.menu_product_variant_config_stock" model="ir.ui.menu">
+        <field name="name">Part Master</field>
+        <field name="parent_id" ref="stock.menu_stock_root"/>
+        <field name="sequence" eval="3"/>
+    </record>
+
+    <!-- Products action → Part Master -->
+    <record id="stock.product_template_action_product" model="ir.actions.act_window">
+        <field name="name">Part Master</field>
+    </record>
+
+<!--    Change name of this Receipt → GRN Receipt-->
+    <record id="stock.in_picking" model="ir.ui.menu">
+        <field name="name">GRN Receipt</field>
+    </record>
+     <record id="stock.action_picking_tree_incoming" model="ir.actions.act_window">
+        <field name="name">GRN Receipt</field>
+    </record>
+
+
+    <!-- Delivery Note -->
+    <menuitem id="menu_delivery_note" name="Delivery Note" parent="stock.menu_stock_root" action="action_delivery_note" sequence="1"/>
+
+
+<!--    On Product On hand -> Available Stock-->
+    <record id="product_template_kanban_stock_view_inherit_new" model="ir.ui.view">
+        <field name="name">product.template.kanban.stock.inherit.new</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.product_template_kanban_stock_view"/>
+        <field name="arch" type="xml">
+           <xpath expr="//div[field[@name='qty_available']]" position="replace">
+                <div groups="stock.group_stock_user"
+                     t-if="record.show_on_hand_qty_status_button.raw_value">
+                    Available Stock: <field name="qty_available"/> <field name="uom_id" groups="uom.group_uom"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="product_template_kanban_stock_view_inherit_on_hand" model="ir.ui.view">
+        <field name="name">product.template.kanban.stock.inherit.on.hand</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.product_template_form_view_procurement_button"/>
+        <field name="arch" type="xml">
+           <xpath expr="//button[@name='action_update_quantity_on_hand']//span[@class='o_stat_text']"
+                   position="replace">
+                <span class="o_stat_text">Available Stock</span>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- PDF Report Action -->
+    <record id="action_bin_card_pdf" model="ir.actions.report">
+        <field name="name">Bin Card Report</field>
+        <field name="model">bin.card.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">jss_store.bin_card_report_template</field>
+        <field name="report_file">jss_store.bin_card_report_template</field>
+        <field name="print_report_name">
+            'Bin_Card_Of_%s' % (object.product_id.default_code or object.product_id.display_name)
+        </field>
+    </record>
+
+
+    <!-- PDF Report Template -->
+    <template id="bin_card_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                    <t t-set="data" t-value="doc._get_report_data()"/>
+                    <div class="page">
+                       <table style="width:100%;border-collapse:collapse;margin-bottom:2px;">
+                            <tr>
+                                <!-- LOGO -->
+                                <td style="width:22%;border:1px solid #000;text-align:center;vertical-align:middle;height:80px;">
+                                    <img t-if="doc.company_id.logo"
+                                         t-att-src="image_data_uri(doc.company_id.logo)"
+                                         style="max-width:125px;max-height:90px;"/>
+                                </td>
+                                <!-- COMPANY NAME -->
+                               <td style="width:78%;border:1px solid #000;text-align:center;vertical-align:middle;color:#13007b">
+                                    <div style="font-size:18px;font-weight:bold;">
+                                        JSS AVIATION
+                                    </div>
+                                    <div style="font-size:18px;font-weight:bold;">
+                                        ENGINEERING AND MAINTENANCE PVT. LTD.
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                       <table style="width:100%;border-collapse:collapse;margin-bottom:2px;">
+                            <tr>
+                                <td style="border:1px solid #000;text-align:center;font-size:16px;font-weight:bold;padding:2px;">
+                                    BIN CARD
+                                </td>
+                            </tr>
+                        </table>
+
+
+
+                        <!-- Product Details -->
+                        <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px;margin-top:20px;margin-bottom:20px;">
+                            <colgroup>
+                                <col style="width: 12%;"/>
+                                <col style="width: 38%;"/>
+                                <col style="width: 12%;"/>
+                                <col style="width: 38%;"/>
+                            </colgroup>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 5px 8px; font-weight: bold; vertical-align: top;">
+                                        Part No. :-
+                                    </td>
+                                    <td style="padding: 5px 8px; vertical-align: top; word-wrap: break-word;">
+                                        <span t-esc="data['product'].default_code or data['product'].display_name"/>
+                                    </td>
+                                    <td style="padding: 5px 8px; font-weight: bold; vertical-align: top;">
+                                        Description :-
+                                    </td>
+                                    <td style="padding: 5px 8px; vertical-align: top; word-wrap: break-word;">
+                                        <span t-esc="data['product'].name"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding: 5px 8px; font-weight: bold; vertical-align: top;">
+                                        Location :-
+                                    </td>
+                                    <td style="padding: 5px 8px; vertical-align: top; word-wrap: break-word;">
+                                        <span t-esc="data['location'].display_name if data['location'] else 'All Locations'"/>
+                                    </td>
+                                    <td style="padding: 5px 8px; font-weight: bold; vertical-align: top;">
+                                        Unit :-
+                                    </td>
+                                    <td style="padding: 5px 8px; vertical-align: top;">
+                                        <span t-esc="data['uom'].name"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+
+
+                        <!-- Bin Card Transactions -->
+                        <table style="width:100%;border:1px solid #000;border-collapse:collapse;font-size:12px;table-layout:fixed;margin-top:5px;">
+                            <thead>
+                                <tr>
+                                    <th style="width:9%; border:1px solid #000; padding:6px 3px; text-align:center; vertical-align:middle; word-wrap:break-word;">
+                                        Receipt Date
+                                    </th>
+
+                                    <th style="width:8%; border:1px solid #000; padding:6px 3px; text-align:center; vertical-align:middle; word-wrap:break-word;">
+                                        Receipt Qty
+                                    </th>
+
+                                    <th style="width:13%; border:1px solid #000; padding:6px 3px; text-align:center; vertical-align:middle; word-wrap:break-word;">
+                                        Release Note No. &amp; Date
+                                    </th>
+
+                                    <th style="width:9%; border:1px solid #000; padding:6px 3px; text-align:center; vertical-align:middle; word-wrap:break-word;">
+                                        Issue Date
+                                    </th>
+
+                                    <th style="width:8%; border:1px solid #000; padding:6px 3px; text-align:center; vertical-align:middle; word-wrap:break-word;">
+                                        Issue Qty
+                                    </th>
+
+                                    <th style="width:9%; border:1px solid #000; padding:6px 3px; text-align:center; vertical-align:middle; word-wrap:break-word;">
+                                        Return Date
+                                    </th>
+
+                                    <th style="width:8%; border:1px solid #000; padding:6px 3px; text-align:center; vertical-align:middle; word-wrap:break-word;">
+                                        Return Qty
+                                    </th>
+
+                                    <th style="width:9%; border:1px solid #000; padding:6px 3px; text-align:center; vertical-align:middle; word-wrap:break-word;">
+                                        Balance
+                                    </th>
+
+                                    <th style="width:17%; border:1px solid #000; padding:6px 3px; text-align:center; vertical-align:middle; word-wrap:break-word;">
+                                        Work Order No.
+                                    </th>
+
+                                    <th style="width:10%; border:1px solid #000; padding:6px 3px; text-align:center; vertical-align:middle; word-wrap:break-word;">
+                                        Remarks
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                             <!-- COMPANY LOGO WATERMARK -->
+                                <div t-if="doc.company_id.watermark_logo"
+                                     style="position:absolute;
+                                            top:25%;
+                                            left:0;
+                                            width:100%;
+                                            text-align:center;
+                                            z-index:0;
+                                            pointer-events:none;">
+
+                                    <img t-att-src="image_data_uri(doc.company_id.watermark_logo)"
+                                         style="width:750px;
+                                                max-width:90%;
+                                                height:auto;
+                                                opacity:0.30;
+                                                -webkit-filter:grayscale(100%);
+                                                filter:grayscale(100%);"/>
+                                </div>
+
+
+                                <!-- No Transactions -->
+                                <tr t-if="not data['transactions']">
+                                    <td colspan="10" style="border:1px solid #000;padding:8px 4px;text-align:center;vertical-align:middle;">
+                                        No transactions found for the selected product and location.
+                                    </td>
+                                </tr>
+
+                                <!-- Transaction Rows -->
+                                <tr t-foreach="data['transactions']" t-as="line">
+                                    <!-- Receipt Date -->
+                                    <td style="border:1px solid #000;padding:5px 3px;text-align:center;vertical-align:middle;word-wrap:break-word;">
+                                        <span t-if="line['receipt_date']" t-esc="line['receipt_date'].strftime('%d/%m/%Y')"/>
+                                        <span t-else="">-</span>
+                                    </td>
+
+                                    <!-- Receipt Quantity -->
+                                    <td style="border:1px solid #000;padding:5px 4px;text-align:right;vertical-align:middle;white-space:nowrap;">
+                                        <span t-if="line['receipt_qty']" t-esc="'%.2f' % line['receipt_qty']"/>
+                                        <span t-else="">-</span>
+                                    </td>
+
+                                    <!-- Release Note Number and Date -->
+                                    <td style="border:1px solid #000;padding:5px 3px;text-align:center;vertical-align:middle;word-wrap:break-word;">
+                                        <t t-set="release_text" t-value="line['release_note_no'] or ''"/>
+
+                                        <t t-if="line['release_note_date']">
+                                            <t t-set="release_text" t-value="release_text + (' - ' if release_text else '') + line['release_note_date'].strftime('%d/%m/%Y')"/>
+                                        </t>
+                                        <span t-esc="release_text or '-'"/>
+                                    </td>
+
+                                    <!-- Issue Date -->
+                                    <td style="border:1px solid #000;padding:5px 3px;text-align:center;vertical-align:middle;word-wrap:break-word;">
+                                        <span t-if="line['issue_date']" t-esc="line['issue_date'].strftime('%d/%m/%Y')"/>
+                                        <span t-else="">-</span>
+                                    </td>
+
+                                    <!-- Issue Quantity -->
+                                    <td style="border:1px solid #000;padding:5px 4px;text-align:right;vertical-align:middle;white-space:nowrap;">
+                                        <span t-if="line['issue_qty']" t-esc="'%.2f' % line['issue_qty']"/>
+                                        <span t-else="">-</span>
+                                    </td>
+
+                                    <!-- Return Date -->
+                                    <td style="border:1px solid #000;padding:5px 3px;text-align:center;vertical-align:middle;word-wrap:break-word;">
+                                        <span t-if="line['return_date']" t-esc="line['return_date'].strftime('%d/%m/%Y')"/>
+                                        <span t-else="">-</span>
+                                    </td>
+
+                                    <!-- Return Quantity -->
+                                    <td style="border:1px solid #000;padding:5px 4px;text-align:right;vertical-align:middle;white-space:nowrap;">
+                                        <span t-if="line['return_qty']" t-esc="'%.2f' % line['return_qty']"/>
+                                        <span t-else="">-</span>
+                                    </td>
+
+                                    <!-- Running Balance -->
+                                    <td style="border:1px solid #000;padding:5px 4px;text-align:right;vertical-align:middle;white-space:nowrap;">
+                                        <span t-esc="'%.2f' % line['balance']"/>
+                                    </td>
+
+                                    <!-- Work Order Number -->
+                                    <td style="border:1px solid #000;padding:5px 4px;text-align:center;vertical-align:middle;word-wrap:break-word;">
+                                        <span t-esc="line['work_order_no'] or '-'"/>
+                                    </td>
+
+                                    <!-- Remarks -->
+                                    <td style="border:1px solid #000;padding:5px 4px;text-align:left;vertical-align:middle;word-wrap:break-word;">
+                                        <span t-esc="line['remarks'] or '-'"/>
+                                    </td>
+
+                                </tr>
+                                <!-- Dynamic Empty Rows -->
+                                    <t t-set="total_rows" t-value="29"/>
+                                    <t t-set="transaction_count" t-value="len(data['transactions'])"/>
+                                    <t t-set="empty_rows" t-value="max(total_rows - transaction_count, 0)"/>
+
+                                    <tr t-foreach="range(empty_rows)" t-as="empty_line">
+                                        <td style="height:22px; border:1px solid #000; padding:3px;"></td>
+                                        <td style="height:22px; border:1px solid #000; padding:3px;"></td>
+                                        <td style="height:22px; border:1px solid #000; padding:3px;"></td>
+                                        <td style="height:22px; border:1px solid #000; padding:3px;"></td>
+                                        <td style="height:22px; border:1px solid #000; padding:3px;"></td>
+                                        <td style="height:22px; border:1px solid #000; padding:3px;"></td>
+                                        <td style="height:22px; border:1px solid #000; padding:3px;"></td>
+                                        <td style="height:22px; border:1px solid #000; padding:3px;"></td>
+                                        <td style="height:22px; border:1px solid #000; padding:3px;"></td>
+                                        <td style="height:22px; border:1px solid #000; padding:3px;"></td>
+                                    </tr>
+
+                            </tbody>
+                        </table>
+
+                      <div style="margin-top:56px; font-size:13px; font-weight:bold; text-align:right; margin-left:10px; padding-right:18px;">
+                            JSS/STORE/05, ISSUE: 02, REV: 01, DT:- JULY 2026
+                      </div>
+
+                    </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

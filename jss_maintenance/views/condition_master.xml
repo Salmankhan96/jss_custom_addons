@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- =========================
+         List View
+    ========================== -->
+    <record id="view_work_order_condition_list" model="ir.ui.view">
+        <field name="name">work.order.condition.list</field>
+        <field name="model">work.order.condition</field>
+        <field name="arch" type="xml">
+            <list string="Work Order Conditions">
+                <field name="code"/>
+                <field name="header"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- =========================
+         Form View
+    ========================== -->
+    <record id="view_work_order_condition_form" model="ir.ui.view">
+        <field name="name">work.order.condition.form</field>
+        <field name="model">work.order.condition</field>
+        <field name="arch" type="xml">
+            <form string="Work Order Condition">
+                <sheet>
+                     <div style="display:flex;align-items:center;justify-content:center;margin-bottom:54px;">
+                        <span style="color:#017E84;font-size:16px;margin-right:8px;">❁</span>
+                        <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-right:12px;"/>
+                        <span style="color:#017E84;font-size:14px;margin-right:8px;">★</span>
+                        <h4 style="color:#017E84;font-weight:500;letter-spacing:2px;margin:0;text-decoration:underline;text-decoration-color:#017E84;text-decoration-thickness:2px;text-underline-offset:7px;">
+                            Condition Master
+                        </h4>
+                        <span style="color:#017E84;font-size:14px;margin-left:8px;">★</span>
+                        <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-left:12px;"/>
+                        <span style="color:#017E84;font-size:16px;margin-left:8px;">❁</span>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="header"/>
+                        </group>
+
+                        <group>
+                            <field name="description"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- =========================
+         Window Action
+    ========================== -->
+    <record id="action_work_order_condition" model="ir.actions.act_window">
+        <field name="name">Work Order Conditions</field>
+        <field name="res_model">work.order.condition</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_work_order_condition_list"/>
+    </record>
+
+
+
+    <!-- =========================
+         List View
+    ========================== -->
+    <record id="view_work_order_action_list" model="ir.ui.view">
+        <field name="name">work.order.action.list</field>
+        <field name="model">work.order.action</field>
+        <field name="arch" type="xml">
+            <list string="Work Order Actions">
+                <field name="code"/>
+                <field name="header"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- =========================
+         Form View
+    ========================== -->
+    <record id="view_work_order_action_form" model="ir.ui.view">
+        <field name="name">work.order.action.form</field>
+        <field name="model">work.order.action</field>
+        <field name="arch" type="xml">
+            <form string="Work Order Action">
+                <sheet>
+                     <div style="display:flex;align-items:center;justify-content:center;margin-bottom:54px;">
+                        <span style="color:#017E84;font-size:16px;margin-right:8px;">❁</span>
+                        <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-right:12px;"/>
+                        <span style="color:#017E84;font-size:14px;margin-right:8px;">★</span>
+                        <h4 style="color:#017E84;font-weight:500;letter-spacing:2px;margin:0;text-decoration:underline;text-decoration-color:#017E84;text-decoration-thickness:2px;text-underline-offset:7px;">
+                            Action Master
+                        </h4>
+                        <span style="color:#017E84;font-size:14px;margin-left:8px;">★</span>
+                        <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-left:12px;"/>
+                        <span style="color:#017E84;font-size:16px;margin-left:8px;">❁</span>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="header"/>
+                        </group>
+
+                        <group>
+                            <field name="description"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- =========================
+         Window Action
+    ========================== -->
+    <record id="action_work_order_action" model="ir.actions.act_window">
+        <field name="name">Work Order Actions</field>
+        <field name="res_model">work.order.action</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_work_order_action_list"/>
+    </record>
+
+
+
+
+</odoo>

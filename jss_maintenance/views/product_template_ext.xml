@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="product_template_ext_form" model="ir.ui.view">
+
+        <field name="name">product.template.ext.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Nomenclature before Sales Price -->
+            <xpath expr="//label[@for='list_price']" position="before">
+                <field name="nomenclatures" string="Nomenclature"/>
+            </xpath>
+
+            <!-- Hide original Part No -->
+            <xpath expr="//field[@name='default_code']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <!-- Hide Product Type -->
+            <xpath expr="//field[@name='type']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <!-- Add Part No before Product Type -->
+            <xpath expr="//field[@name='type']" position="before">
+                <field name="default_code" string="Part No."/>
+            </xpath>
+
+            <!-- Hide Sales Price -->
+            <xpath expr="//field[@name='list_price']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <!-- Remove "per" -->
+            <xpath expr="//span[normalize-space()='per']" position="replace"/>
+
+            <!-- Hide Sales Taxes -->
+            <xpath expr="//field[@name='taxes_id']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <!-- Hide Purchase Taxes -->
+            <xpath expr="//field[@name='supplier_taxes_id']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <!-- Hide Cost -->
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+
+            <!-- Remove per text -->
+            <xpath expr="//span[normalize-space()='per']" position="replace"/>
+
+             <!-- Hide Categ -->
+            <xpath expr="//field[@name='categ_id']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+             <!-- Hide Barcode -->
+            <xpath expr="//field[@name='barcode']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='tax_string']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+
+
+     <record id="product_template_ext_hsn_form" model="ir.ui.view">
+        <field name="name">product.template.ext.hsn.form</field>
+        <field name="model">product.template</field>
+        <!-- Inherit the Indian localization HSN view -->
+        <field name="inherit_id" ref="l10n_in.product_template_hsn_code"/>
+        <field name="arch" type="xml">
+            <!-- Hide HSN/SAC Code -->
+            <xpath expr="//field[@name='l10n_in_hsn_code']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+   <record id="product_template_form_view_inherit_rename_label" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.rename.label</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+
+            <!-- Target the label tag associated with the 'name' field -->
+            <xpath expr="//label[@for='name']" position="attributes">
+                <attribute name="string">Description</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="product_template_ext1_form" model="ir.ui.view">
+        <field name="name">product.template.ext1.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="jss_maintenance.product_template_ext_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="uom_id" string="Unit"/>
+                <field name="categ_id" string="Category"/>
+                <field name="manufacturer_id" string="Manufacturer"/>
+                <field name="mro_category"/>
+                <field name="type_of_cylinder" readonly="mro_category != 'cylinder'"/>
+                <div class="w-100 my-5" colspan="2"></div>
+            </xpath>
+
+            <xpath expr="//field[@name='nomenclatures']" position="after">
+                <field name="approx_rate" string="Approx. Rate"/>
+                <field name="product_part_id" string="Part Type"/>
+                <field name="model" string="Model"/>
+                <field name="l10n_in_hsn_code" string="HSN/ACS Code"/>
+                <field name="release_note"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+
+
+
+    <record id="product_template_list_view_inherit" model="ir.ui.view">
+        <field name="name">product.template.list.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='list_price']" position="attributes">
+                <attribute name="column_invisible">True</attribute>
+            </xpath>
+
+             <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="column_invisible">True</attribute>
+            </xpath>
+
+              <xpath expr="//field[@name='virtual_available']" position="attributes">
+                <attribute name="column_invisible">True</attribute>
+            </xpath>
+
+             <xpath expr="//field[@name='barcode']" position="attributes">
+                <attribute name="column_invisible">True</attribute>
+            </xpath>
+
+             <xpath expr="//field[@name='responsible_id']" position="attributes">
+                <attribute name="column_invisible">True</attribute>
+            </xpath>
+
+             <xpath expr="//field[@name='product_tag_ids']" position="attributes">
+                <attribute name="column_invisible">True</attribute>
+            </xpath>
+
+            <!-- Change the label string of an existing field -->
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="string">Description</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='default_code']" position="attributes">
+                <attribute name="string">Part No.</attribute>
+            </xpath>
+
+              <xpath expr="//field[@name='categ_id']" position="attributes">
+                <attribute name="string">Category</attribute>
+            </xpath>
+
+            <!-- 1. Remove the original field from its default location -->
+            <xpath expr="//field[@name='qty_available']" position="replace"/>
+
+          <!-- Move qty_available after uom_id AND update its label -->
+            <xpath expr="//field[@name='uom_id']" position="after">
+                <field name="qty_available" string="Available Stock"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

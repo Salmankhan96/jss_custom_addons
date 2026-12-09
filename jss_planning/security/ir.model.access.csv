@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cabin_attached,cabin.attached,model_cabin_attached,base.group_user,1,1,1,1
+access_cabin_attached_list,cabin.attached.list,model_cabin_attached_list,base.group_user,1,1,1,1

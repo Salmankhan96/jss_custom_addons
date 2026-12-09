@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- QWeb Template -->
+    <template id="report_shop_report_document">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="doc">
+
+                <div class="page">
+
+                    <style>
+                        .shop-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            font-family: Arial, sans-serif;
+                            font-size: 15px;
+                            color: black;
+                        }
+
+                        .shop-table td {
+                            border: 1px solid black;
+                            padding: 3px 8px;
+                            height: 23px;
+                            vertical-align: middle;
+                        }
+
+                        .shop-header {
+                            height: 58px !important;
+                            text-align: center;
+                            font-size: 18px;
+                            font-weight: bold;
+                            position: relative;
+                        }
+
+                        .shop-logo {
+                            position: absolute;
+                            left: 8px;
+                            top: 3px;
+                            width: 115px;
+                            height: 48px;
+                            object-fit: contain;
+                        }
+
+                        .shop-title {
+                            padding-top: 25px;
+                        }
+
+                        .section-title {
+                            text-align: center;
+                            height: 24px !important;
+                            font-size: 16px;
+                        }
+
+                        .conditions-area {
+                            height: 175px !important;
+                            vertical-align: top !important;
+                            white-space: pre-wrap;
+                        }
+
+                        .work-area {
+                            height: 112px !important;
+                            vertical-align: top !important;
+                            white-space: pre-wrap;
+                        }
+
+                        .approval-area {
+                            height: 143px !important;
+                        }
+
+                    </style>
+                                        <!-- HEADER -->
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:8px;">
+                        <tr>
+                            <!-- LOGO -->
+                            <td style="width:22%;border:1px solid #000;text-align:center;vertical-align:middle;height:80px;">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-width:125px;max-height:90px;"/>
+                            </td>
+                            <!-- COMPANY NAME -->
+                            <td style="width:78%;border:1px solid #000;text-align:center;vertical-align:middle;color:#13007b">
+<!--                            <td style="width:78%;border:1px solid #000;text-align:center;vertical-align:middle;">-->
+                                <div style="font-size:21px;font-weight:bold;">
+                                    JSS AVIATION
+                                </div>
+                                <div style="font-size:21px;font-weight:bold;">
+                                    ENGINEERING &amp; MAINTENANCE PVT. LTD.
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+
+                    <!-- WORK ORDER TITLE -->
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:4px;">
+                        <tr>
+                            <td style="border:1px solid #000;text-align:center;font-size:17px;font-weight:bold;padding:5px;">
+                                SHOP REPORT
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table style="width:100%;border-collapse:collapse;font-size:15px;">
+
+                        <!-- CUSTOMER / WORK ORDER -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Customer
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.partner_id.name"/>
+                            </td>
+
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Work Order No
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.work_order_id"/>
+                            </td>
+                        </tr>
+
+                        <!-- REPAIR ORDER / DESCRIPTION -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Repair Order No
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.repair_order_no"/>
+                            </td>
+
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Description
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.description"/>
+                            </td>
+                        </tr>
+
+                        <!-- PART / SERIAL -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Part No
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.product_id.default_code"/>
+                            </td>
+
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Serial No
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.serial_no"/>
+                            </td>
+                        </tr>
+
+                        <!-- RECEIPT / INSPECTION DATE -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Date of Receipt
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.receipt_date"/>
+                            </td>
+
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Date of Inspection
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.inspection_date"/>
+                            </td>
+                        </tr>
+
+                        <!-- CMM / REMOVED FROM -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                CMM No
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.cmm_no"/>
+                            </td>
+
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Removed From
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.received_from"/>
+                            </td>
+                        </tr>
+
+                        <!-- MANUFACTURER -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Manufacturer
+                            </td>
+                            <td colspan="3" style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.manufacturer"/>
+                            </td>
+                        </tr>
+
+                        <!-- SNAG / DEFECT -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                SNAG/DEFECT
+                            </td>
+                            <td colspan="3" style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.snag_defect"/>
+                            </td>
+                        </tr>
+
+                        <!-- AD/SB -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                AD/SB
+                            </td>
+                            <td colspan="3" style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.ad_sb"/>
+                            </td>
+                        </tr>
+
+                        <!-- CONDITIONS -->
+                        <tr>
+                            <td colspan="4"
+                                style="border:1px solid #000;padding:5px;text-align:center;font-weight:bold;">
+                                CONDITIONS
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="4"
+                                style="border:1px solid #000;height:150px;vertical-align:top;padding:5px;">
+                                <span t-field="doc.conditions"/>
+                            </td>
+                        </tr>
+
+                        <!-- WORK PERFORMED -->
+                        <tr>
+                            <td colspan="4"
+                                style="border:1px solid #000;padding:5px;text-align:center;font-weight:bold;">
+                                WORK PERFORMED
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="4"
+                                style="border:1px solid #000;height:150px;vertical-align:top;padding:5px;">
+                                <span t-field="doc.work_performed"/>
+                            </td>
+                        </tr>
+
+                        <!-- APPROVED PERSON -->
+                        <tr>
+                            <td colspan="4"
+                                style="border:1px solid #000;height:130px;padding:8px;vertical-align:middle;">
+                                <strong>Certifying Staff/Approved Person:</strong>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>

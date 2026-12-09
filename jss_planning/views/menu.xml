@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- PLANNING ROOT MENU -->
+    <menuitem id="menu_jss_planning_root"
+              name="Planning"
+              sequence="10"
+              groups="base.group_system,jss_maintenance.planning_user"
+              web_icon="jss_planning,static/description/icon.png"/>
+
+
+    <!-- CUSTOMERS -->
+    <menuitem id="menu_customers"
+              name="Customers"
+              parent="menu_jss_planning_root"
+              action="jss_planning.action_customers"
+              sequence="20"/>
+
+
+    <!-- WORK ORDER -->
+    <menuitem id="menu_maintenance_work_order"
+              name="Work Order"
+              parent="menu_jss_planning_root"
+              action="jss_maintenance.action_jss_work_order"
+              sequence="30"/>
+
+
+    <!-- ATTACHED LIST -->
+    <menuitem id="menu_cabin_attached_list"
+              name="Attached List"
+              parent="menu_jss_planning_root"
+              action="jss_planning.action_cabin_attached"
+              sequence="31"/>
+
+
+    <!-- CA FORM 1 -->
+    <menuitem id="menu_planning_ca_form1"
+              name="CA Form1"
+              parent="menu_jss_planning_root"
+              action="jss_maintenance.action_ca_form1"
+              sequence="32"/>
+
+</odoo>

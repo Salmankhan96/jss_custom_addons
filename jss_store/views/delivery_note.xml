@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Delivery Note List View -->
+
+    <record id="view_delivery_note_list" model="ir.ui.view">
+        <field name="name">delivery.note.list</field>
+        <field name="model">delivery.note</field>
+        <field name="arch" type="xml">
+            <list string="Delivery Notes">
+                <field name="date"/>
+                <field name="delivery_no"/>
+                <field name="partner_id"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Delivery Note Form View -->
+
+    <record id="view_delivery_note_form" model="ir.ui.view">
+        <field name="name">delivery.note.form</field>
+        <field name="model">delivery.note</field>
+        <field name="arch" type="xml">
+            <form string="Delivery Note">
+                <header>
+                    <button name="action_done" string="Done" type="object" class="btn-success" icon="fa-check-circle" invisible="status in ['done','sent']"/>
+                    <button name="action_sent_email" string="Email Sent" type="object" class="btn-info" icon="fa-envelope" invisible="status in ['draft','sent']"/>
+                    <button name="action_print_delivery_note" string="Print Delivery Note" type="object" class="btn-primary" icon="fa-eye"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,done,sent"/>
+                </header>
+                <sheet>
+                    <div style="display:flex;align-items:center;justify-content:center;margin-bottom:54px;">
+                            <span style="color:#017E84;font-size:16px;margin-right:8px;">❁</span>
+                            <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-right:12px;"/>
+                            <span style="color:#017E84;font-size:14px;margin-right:8px;">★</span>
+                            <h4 style="color:#017E84;font-weight:500;letter-spacing:2px;margin:0;text-decoration:underline;text-decoration-color:#017E84;text-decoration-thickness:2px;text-underline-offset:7px;">
+                                Delivery Note
+                            </h4>
+                            <span style="color:#017E84;font-size:14px;margin-left:8px;">★</span>
+                            <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-left:12px;"/>
+                            <span style="color:#017E84;font-size:16px;margin-left:8px;">❁</span>
+                        </div>
+                    <group>
+
+                        <!-- LEFT SIDE -->
+                        <group>
+                            <field name="delivery_no" readonly="1"/>
+                           <field name="partner_id" widget="res_partner_many2one"
+                               context="{
+                                   'res_partner_search_mode': 'customer',
+                                   'show_address': 1
+                               }"
+                               options="{
+                                   'always_reload': True,
+                                   'no_open': True,
+                                   'no_create': True
+                               }" readonly="edit == False"/>
+
+                            <field name="partner_shipping_addr" string="Shipping Address" widget="res_partner_many2one"
+                                   context="{
+                                       'show_address': 1,
+                                       'show_vat': 1
+                                   }"
+                                   options="{
+                                       'no_open': True,
+                                       'no_create': True
+                                   }" readonly="edit == False"/>
+                        </group>
+
+                        <!-- RIGHT SIDE -->
+                        <group>
+                            <field name="date" readonly="edit == False"/>
+                             <field name="work_order_ids" string="Work Orders" widget="many2many_tags" domain="[('partner_id', '=', partner_id)]"
+                                    options="{'no_open': True,'no_create': True}" readonly="edit == False"/>
+
+                        </group>
+                    </group>
+
+                     <notebook>
+                         <page string="Delivery Details">
+                            <field name="line_ids" nolabel="1" readonly="edit == False">
+                                <list editable="bottom">
+                                    <field name="sr_no" string="S/No"/>
+                                    <field name="ro_so_po_no" string="RO/SO/PO No."/>
+                                    <field name="ro_so_po_date" string="Date"/>
+                                    <field name="product_id" string="Part No."/>
+                                    <field name="description" string="Description" readonly="1"/>
+                                    <field name="quantity" string="Qty"/>
+                                    <field name="batch_no_serial_no" string="Batch No./Serial No."/>
+                                    <field name="ca_form_no" string="CA Form No."/>
+                                    <field name="work_order_no" string="Work Order No."/>
+                                    <field name="remark" string="Remark"/>
+                                </list>
+                            </field>
+                         </page>
+                     </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Delivery Note Action -->
+    <record id="action_delivery_note" model="ir.actions.act_window">
+        <field name="name">Delivery Note</field>
+        <field name="res_model">delivery.note</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

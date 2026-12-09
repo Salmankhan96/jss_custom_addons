@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="paperformat_induction_certificate"
+        model="report.paperformat">
+
+    <field name="name">Induction Certificate</field>
+    <field name="default" eval="False"/>
+
+    <field name="format">custom</field>
+
+    <!-- Landscape 4:3 -->
+    <field name="page_width">254</field>
+    <field name="page_height">191</field>
+    <field name="orientation">Landscape</field>
+
+    <!-- Margins -->
+    <field name="margin_top">5</field>
+    <field name="margin_bottom">5</field>
+    <field name="margin_left">5</field>
+    <field name="margin_right">5</field>
+
+    <field name="header_line" eval="False"/>
+    <field name="header_spacing">0</field>
+    <field name="dpi">96</field>
+
+</record>
+
+
+
+        <record id="action_report_induction_certificate" model="ir.actions.report">
+            <field name="name">Induction Training Certificate</field>
+            <field name="model">jss.induction.certificate</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">jss_quality.report_induction_certificate_template</field>
+            <field name="report_file">jss_quality.report_induction_certificate_template</field>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_induction_certificate"/>
+        </record>
+
+
+        <record id="action_report_moe_certificate" model="ir.actions.report">
+            <field name="name">MOE Training Certificate</field>
+            <field name="model">jss.moe.certificate</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">jss_quality.report_moe_certificate_template</field>
+            <field name="report_file">jss_quality.report_moe_certificate_template</field>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_induction_certificate"/>
+        </record>
+
+
+        <record id="action_report_sms_certificate" model="ir.actions.report">
+            <field name="name">SMS Training Certificate</field>
+            <field name="model">jss.sms.certificate</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">jss_quality.report_sms_certificate_template</field>
+            <field name="report_file">jss_quality.report_sms_certificate_template</field>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_induction_certificate"/>
+        </record>
+
+        <record id="action_report_hf_certificate" model="ir.actions.report">
+            <field name="name">HF Training Certificate</field>
+            <field name="model">jss.hf.certificate</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">jss_quality.report_hf_certificate_template</field>
+            <field name="report_file">jss_quality.report_hf_certificate_template</field>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_induction_certificate"/>
+        </record>
+
+        <record id="action_report_car145_certificate" model="ir.actions.report">
+            <field name="name">CAR-145 Training Certificate</field>
+            <field name="model">jss.car145.certificate</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">jss_quality.report_car145_certificate_template</field>
+            <field name="report_file">jss_quality.report_car145_certificate_template</field>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_induction_certificate"/>
+        </record>
+
+</odoo>

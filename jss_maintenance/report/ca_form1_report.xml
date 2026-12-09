@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="report_ca_form1">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+
+                <div class="page" style="position:relative;">
+
+                    <table style="width:100%; border-collapse:collapse; border:1px solid #000;">
+                        <tr>
+                            <td colspan="4" style="padding:0;">
+
+                                <!-- HEADER SECTION -->
+                                <table style="width:100%; border-collapse:collapse; table-layout:fixed; border:1px solid #000; margin-bottom:-1px;">
+                                    <tr>
+                                        <td style="width:30%; border-right:1px solid #000; padding:8px; text-align:left; font-weight:bold;">
+                                            1. DGCA, India
+                                        </td>
+
+                                        <td style="width:40%; border-right:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:18px;">
+                                            2. AUTHORISED RELEASE CERTIFICATE
+                                            <br/>
+                                            <strong style="margin-top:10px;font-size:16px;">
+                                                CA FORM 1
+                                            </strong>
+                                        </td>
+
+                                        <td style="width:30%; padding:8px; text-align:left; font-weight:bold;">
+                                            <div style="font-size:16px;font-weight:bold;margin:0 0 8px 0;">
+                                                3. Form Tracking Number
+                                            </div>
+
+                                            <div style="font-size:15px;font-weight:bold;text-align:center;">
+                                                <span t-esc="o.tracking_no"/>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <!-- COMPANY DETAILS -->
+                                <table style="width:100%;border-collapse:collapse;table-layout:fixed;border-left:1px solid #000;border-right:1px solid #000;">
+                                    <tr>
+
+                                        <td style="width:15%;padding:0;text-align:center;vertical-align:middle;border-right:1px solid #000;height:110px;">
+                                            <img t-if="o.company_id.logo"
+                                                 t-att-src="'data:image/png;base64,%s' % o.company_id.logo.decode('utf-8')"
+                                                 style="max-width:90%;max-height:85px;object-fit:contain;display:block;margin:auto;"/>
+                                        </td>
+
+                                        <td style="width:52%;padding:6px 10px;text-align:left;vertical-align:top;border-right:1px solid #000;">
+
+                                            <div style="font-size:16px;font-weight:bold;margin:0 0 5px 0;">
+                                                4. Approved Organization Name and Address
+                                            </div>
+
+                                            <div style="font-size:14px;line-height:1.45;">
+
+                                                <div style="font-size:18px;font-weight:bold;color:#13007b;">
+                                                    <span t-field="o.company_id.name"/>
+                                                </div>
+
+                                                <div style="font-size:15px;font-weight:bold;color:#13007b;">
+                                                    <span t-field="o.street"/>,
+                                                    <t t-if="o.street2">
+                                                        <span t-field="o.street2"/>,
+                                                    </t>
+                                                    <span t-field="o.city"/>
+                                                    <br/>
+
+                                                    <span t-field="o.state_id.name"/>
+                                                    -
+                                                    <span t-field="o.zip"/>
+                                                </div>
+
+                                            </div>
+                                        </td>
+
+                                        <td style="width:33%;padding:10px;text-align:left;vertical-align:top;">
+
+                                            <div style="font-size:16px;font-weight:bold;margin:0 0 8px 0;">
+                                                5. Work Order/Contract/Invoice
+                                            </div>
+
+                                            <div style="font-size:15px;font-weight:bold;text-align:center;">
+                                                <span style="margin-left:20px;" t-esc="o.work_order_id.order_no"/>
+                                            </div>
+
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <!-- WATERMARK SECTION -->
+                                <div style="position:relative;width:100%;">
+
+                                    <div t-if="o.company_id.watermark_logo"
+                                         style="position:absolute;
+                                                top:0;
+                                                right:0;
+                                                bottom:0;
+                                                left:0;
+                                                text-align:center;
+                                                z-index:2;
+                                                pointer-events:none;">
+
+                                        <img t-att-src="image_data_uri(o.company_id.watermark_logo)"
+                                             style="position:absolute;
+                                                    top:30%;
+                                                    left:50%;
+                                                    width:750px;
+                                                    max-width:95%;
+                                                    height:auto;
+                                                    margin-left:-375px;
+                                                    margin-top:-75px;
+                                                    opacity:0.30;"/>
+                                    </div>
+
+                                    <div style="position:relative;z-index:1;">
+
+                                        <!-- ITEMS TABLE -->
+                                        <table style="width:100%;border-collapse:collapse;border:1px solid #000;">
+
+                                            <thead>
+                                                <tr>
+                                                    <th style="border:1px solid #000;padding:5px;">6. Item</th>
+                                                    <th style="border:1px solid #000;padding:5px;">7. Description</th>
+                                                    <th style="border:1px solid #000;padding:5px;">8. Part No.</th>
+                                                    <th style="border:1px solid #000;padding:5px;">9. Qty</th>
+                                                    <th style="border:1px solid #000;padding:5px;">10. Serial/Batch No</th>
+                                                    <th style="border:1px solid #000;padding:5px;">11. Status Work</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                                <t t-set="counter" t-value="0"/>
+
+                                                <t t-foreach="o.line_ids" t-as="line">
+                                                    <t t-set="counter" t-value="counter + 1"/>
+
+                                                    <tr>
+                                                        <td style="border:1px solid #000;padding:5px;text-align:center;" t-esc="counter"/>
+
+                                                        <td style="border:1px solid #000;padding:5px;text-align:center;" t-esc="line.product_id.name"/>
+
+                                                        <td style="border:1px solid #000;padding:5px;text-align:center;" t-esc="line.product_id.default_code or '0000'"/>
+
+                                                        <td style="border:1px solid #000;padding:5px;text-align:center;" t-esc="line.quantity or '0000'"/>
+
+                                                        <td style="border:1px solid #000;padding:5px;text-align:center;" t-esc="line.serial_no"/>
+
+                                                        <td style="border:1px solid #000;padding:5px;text-align:center;" t-esc="line.get_status_work_display()"/>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+
+                                        </table>
+
+                                        <!-- REMARKS -->
+                                        <div style="position:relative;z-index:1;width:100%;border:1px solid #000;padding:5px;min-height:80px;box-sizing:border-box;">
+                                            <strong>12. Remarks:</strong>
+                                            <br/>
+                                            <span t-esc="o.remark"/>
+                                        </div>
+
+                                        <!-- CERTIFICATION SECTION -->
+                                        <div style="position:relative;background:transparent;width:100%;">
+
+                                            <svg style="position:absolute;top:0;left:0;width:100%;height:296px;pointer-events:none;z-index:10;">
+                                                <line x1="0%" y1="0%" x2="50%" y2="100%" stroke="black" stroke-width="2"/>
+                                                <line x1="50%" y1="0%" x2="0%" y2="100%" stroke="black" stroke-width="2"/>
+                                            </svg>
+
+                                            <table style="width:100%;border-collapse:collapse;">
+                                                <tr>
+
+                                                    <td style="width:50%;border:1px solid #000;padding:10px;vertical-align:top;position:relative;height:30px;background-color:white;">
+
+                                                        <strong>
+                                                            13 a. Certifies that the items identified above were manufactured in conformity to:
+                                                        </strong>
+
+                                                        <br/><br/>
+                                                        <p></p>
+                                                        <p></p>
+
+                                                        <label style="width:100%">
+                                                            <input type="checkbox" style="margin-right:6px;"/>
+                                                            Approved design data and are in condition for safe operation
+                                                        </label>
+
+                                                        <br/>
+
+                                                        <label style="width:100%">
+                                                            <input type="checkbox" style="margin-right:6px;"/>
+                                                            Non approved design data specified in block 12.
+                                                        </label>
+
+                                                    </td>
+
+                                                    <td style="width:50%;border:1px solid #000;padding:10px;vertical-align:top;height:30px;background:white;">
+
+                                                        <div style="width:100%;">
+
+                                                            <div style="display:table;width:100%;">
+
+                                                                <div style="display:table-cell;width:45px;vertical-align:top;font-weight:bold;">
+                                                                    14 a.
+                                                                </div>
+
+                                                                <div style="display:table-cell;vertical-align:top;">
+
+                                                                    <div style="margin-bottom:8px;">
+                                                                        <input type="checkbox" style="margin:0 6px 0 0;vertical-align:middle;"/>
+                                                                        <span>CAR 145.A.50 Release to Service</span>
+                                                                    </div>
+
+                                                                    <div>
+                                                                        <input type="checkbox" style="margin:0 6px 0 0;vertical-align:middle;"/>
+                                                                        <span>Other regulation specified in block 12.</span>
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                            <br/>
+
+                                                            Certifies that unless otherwise specified in block 12, the work identified in block 11 and described in block 12,
+                                                            was accomplished in accordance with CAR 145 and in respect to that work the items are considered ready for release to service.
+
+                                                        </div>
+
+                                                    </td>
+
+                                                </tr>
+                                            </table>
+
+                                            <!-- SIGNATURE DETAILS -->
+                                            <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+
+                                                <tr style="height:60px;">
+
+                                                    <td style="width:25%;height:60px;border:1px solid #000;padding:10px;vertical-align:top;background-color:white;">
+                                                        <strong>13 b. Authorized Signature</strong>
+                                                        <div style="height:30px;"></div>
+                                                    </td>
+
+                                                    <td style="width:25%;height:60px;border:1px solid #000;padding:10px;vertical-align:top;text-align:center;background-color:white;">
+                                                        <strong>13 c. Approval/Authorisation Number</strong>
+                                                        <div style="height:30px;"></div>
+                                                    </td>
+
+                                                    <td style="width:25%;height:60px;border:1px solid #000;padding:10px;vertical-align:top;background-color:white;">
+
+                                                        <strong>14 b. Authorized Signature</strong>
+
+                                                        <table style="width:100%;height:30px;border-collapse:collapse;table-layout:fixed;">
+
+                                                            <tr style="height:30px;">
+
+                                                                <td style="width:60%;height:30px;border:0;padding:0;vertical-align:middle;text-align:right;">
+                                                                    <span style="font-size:15px;white-space:nowrap;">
+                                                                    </span>
+                                                                </td>
+
+                                                                <td style="width:40%;height:30px;border:0;padding:0;vertical-align:middle;text-align:center;">
+
+                                                                    <img t-if="o.user_certifying_staff_id and o.user_certifying_staff_id.stamp"
+                                                                         t-att-src="image_data_uri(o.user_certifying_staff_id.stamp)"
+                                                                         style="width:68px;height:60px;object-fit:contain;display:inline-block;margin-top:-12px;margin-left:23px;"/>
+
+                                                                </td>
+
+                                                            </tr>
+
+                                                        </table>
+
+                                                    </td>
+
+                                                    <td style="width:25%;height:60px;border:1px solid #000;padding:10px;vertical-align:top;background-color:white;">
+
+                                                        <strong>14 c. Certificate/Approval Ref no.</strong>
+
+                                                        <div style="height:30px;text-align:center;padding-top:5px;">
+                                                            IND.145.D00134
+                                                        </div>
+
+                                                    </td>
+
+                                                </tr>
+
+                                            </table>
+
+                                            <!-- NAME AND DATE -->
+                                            <table style="width:100%;border-collapse:collapse;">
+
+                                                <tr>
+
+                                                    <td style="width:25%;border:1px solid #000;padding:10px;text-align:left;height:60px;background-color:white;">
+                                                        <strong>13 d. Name</strong>
+                                                        <br/>
+                                                        <div style="height:20px;"></div>
+                                                    </td>
+
+                                                    <td style="width:25%;border:1px solid #000;padding:10px;text-align:left;height:60px;background-color:white;">
+                                                        <strong>13 e. Date(dd/mm/yyyy)</strong>
+                                                        <br/>
+                                                        <div style="height:20px;"></div>
+                                                    </td>
+
+                                                    <td style="width:25%;border:1px solid #000;padding:10px;text-align:left;height:60px;background:white;">
+
+                                                        <strong>14 d. Name</strong>
+
+                                                        <br/>
+
+                                                        <div style="height:20px;text-align:left;margin-top:2px;margin-left:38px;">
+                                                            <span t-esc="o.user_certifying_staff_id.name"/>
+                                                        </div>
+
+                                                    </td>
+
+                                                    <td style="width:25%;border:1px solid #000;padding:10px;text-align:left;height:60px;background:white;">
+
+                                                        <strong>14 e. Date(dd/mm/yyyy)</strong>
+
+                                                        <br/>
+
+                                                        <div style="height:20px;text-align:center;margin-top:2px;">
+                                                            <t t-if="o.date">
+                                                                <span t-esc="o.date.strftime('%d/%m/%Y')"/>
+                                                            </t>
+                                                        </div>
+
+                                                    </td>
+
+                                                </tr>
+
+                                            </table>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- USER / INSTALLER RESPONSIBILITIES -->
+                                <table style="width:100%;border-collapse:collapse;">
+
+                                    <tr>
+
+                                        <td style="border:1px solid #000;padding:5px;text-align:center;">
+
+                                            <p style="text-align:justify;margin-top:2px;font-size:14px;font-weight:bold;">
+
+                                                USER/INSTALLER RESPONSIBILITIES
+                                                <br/>
+
+                                                THIS CERTIFICATE DOES NOT AUTOMATICALLY CONSTITUTE AUTHORITY TO INSTALL THE ITEMS(s).WHERE THE USER/INSTALLER PERFORMS WORK IN ACCORDANCE WITH REGULATIONS OF AN AIRWORTHINESS AUTHORITY
+                                                DIFFERENT THAN THE AIRWORTHINESS AUTHORITY SPECIFIED IN BLOCK 1, IT IS ESSENTIAL THAT THE USER/INSTALLER
+                                                ENSURES THAT HIS/HER AIRWORTHINESS AUTHORITY ACCEPTS ITEMS FROM THE AIRWORTHINESS AUTHORITY SPECIFIED IN BLOCK 1.
+                                                <br/>
+
+                                                STATEMENTS IN BLOCKS 13A AND 14A DO NOT CONSTITUTE INSTALLATION CERTIFICATION. IN ALL CASES AIRCRAFT MAINTENANCE RECORDS
+                                                MUST CONTAIN AN INSTALLATION CERTIFICATION ISSUED IN ACCORDANCE WITH THE NATIONAL REGULATIONS BY THE USER/INSTALLER BEFORE THE AIRCRAFT MAY BE FLOWN.
+
+                                            </p>
+
+                                        </td>
+
+                                    </tr>
+
+                                </table>
+
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div style="text-align:left;margin-top:5px;font-weight:bold;">
+                        CA FORM 1 - ISSUE 3
+                    </div>
+
+                </div>
+
+            </t>
+        </t>
+    </template>
+
+</odoo>

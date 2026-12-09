@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+       <!-- ================================= -->
+    <!-- Part Master Action -->
+    <!-- ================================= -->
+
+    <record id="action_part_master" model="ir.actions.act_window">
+        <field name="name">Part Master</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+
+
+    <!-- Main Maintenance Menu -->
+    <menuitem id="menu_jss_maintenance_root" name="Maintenance" sequence="10" groups="base.group_system,jss_maintenance.maintenance_user" web_icon="jss_maintenance,static/description/icon.png"/>
+
+    <!-- Part Master -->
+
+    <menuitem id="menu_part_master" name="Part Master" parent="menu_jss_maintenance_root" action="action_part_master" sequence="10"/>
+<!--    <menuitem id="menu_part_master" name="Part Master" parent="menu_jss_maintenance_root" action="stock.product_template_action_product" sequence="10"/>-->
+
+    <!-- Part CMM Master -->
+    <menuitem id="menu_part_cmm_master" name="Part CMM Ref" parent="menu_jss_maintenance_root" action="action_part_cmm_reference" sequence="20"/>
+
+     <!-- Serial Master -->
+    <menuitem id="menu_serial_master" name="Serial Master" parent="menu_jss_maintenance_root" action="action_serial_master" sequence="30"/>
+
+    <!-- Work Order -->
+    <menuitem id="menu_maintenance_work_order" name="Work Order" parent="menu_jss_maintenance_root" action="action_jss_work_order" sequence="40"/>
+
+    <!-- CA Form1 -->
+    <menuitem id="menu_maintenance_ca_form1" name="CA Form1" parent="menu_jss_maintenance_root" action="action_ca_form1" sequence="50"/>
+
+
+      <!-- Action and Condition Master -->
+    <menuitem id="menu_condition_and_action_root" name="Condition &amp; Action Master" parent="menu_jss_maintenance_root" sequence="60"/>
+    <menuitem id="menu_condition" name="Condition Master"  parent="menu_condition_and_action_root" action="action_work_order_condition" sequence="61"/>
+    <menuitem id="menu_action" name="Action Master"  parent="menu_condition_and_action_root" action="action_work_order_action" sequence="62"/>
+
+<!--     Shop report-->
+    <menuitem id="menu_shop_report" name="Shop Report"  parent="menu_jss_maintenance_root" action="action_shop_report" sequence="63"/>
+
+    <menuitem id="menu_requisition_slip" name="Store Requisition" parent="stock.menu_stock_root" action="action_requisition_slip" sequence="2"/>
+
+
+
+</odoo>

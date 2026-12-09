@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_delivery_note,delivery.note,model_delivery_note,base.group_user,1,1,1,1
+access_delivery_note_line,delivery.note.line,model_delivery_note_line,base.group_user,1,1,1,1
+
+
+access_product_location,product.location,model_product_location,base.group_user,1,1,1,1
+
+
+access_bin_card_wizard,bin.card.wizard,model_bin_card_wizard,base.group_user,1,1,1,1
+
+

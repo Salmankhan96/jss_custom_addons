@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="delivery_note_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page">
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:2px;">
+                        <tr>
+                            <!-- LOGO -->
+                            <td style="width:22%;border:1px solid #000;text-align:center;vertical-align:middle;height:80px;">
+                                <img t-if="doc.company_id.logo"
+                                     t-att-src="image_data_uri(doc.company_id.logo)"
+                                     style="max-width:125px;max-height:90px;"/>
+                            </td>
+                            <!-- COMPANY NAME -->
+                           <td style="width:78%;border:1px solid #000;text-align:center;vertical-align:middle;color:#13007b">
+<!--                            <td style="width:78%;border:1px solid #000;text-align:center;vertical-align:middle;">-->
+                                <div style="font-size:21px;font-weight:bold;">
+                                    JSS AVIATION
+                                </div>
+                                <div style="font-size:21px;font-weight:bold;">
+                                    ENGINEERING AND MAINTENANCE PVT. LTD.
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+
+
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:2px;">
+                        <tr>
+                            <td style="border:1px solid #000;text-align:center;font-size:17px;font-weight:bold;padding:2px;">
+                                DELIVERY NOTE
+                            </td>
+                        </tr>
+                    </table>
+
+
+
+                   <table style="width:100%; border-collapse:collapse; font-size:13px; margin-bottom:2px; table-layout:fixed;">
+                            <colgroup>
+                                <col style="width:50%;"/>
+                                <col style="width:18%;"/>
+                                <col style="width:32%;"/>
+                            </colgroup>
+
+                            <tr>
+                                <td colspan="1" style="border:1px solid #000; padding:6px; font-weight:bold; height:35px; vertical-align:middle;font-size:14px;">
+                                    DELIVERY NOTE NO.:-
+                                    <span style="font-weight:normal; margin-left:10px;font-size:14px;">
+                                        <t t-esc="doc.delivery_no"/>
+                                    </span>
+
+                                </td>
+                                <!-- DATE -->
+                                <td colspan="2"
+                                    style="border:1px solid #000; padding:6px; font-weight:bold; height:35px; vertical-align:middle;font-size:14px;">
+                                    DATE:-
+                                    <span style="font-weight:normal; margin-left:10px;font-size:14px;">
+                                        <span t-field="doc.date" t-options='{"widget":"date","format":"dd/MM/yyyy"}'/>
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+
+                                <!-- COMPANY DETAILS -->
+
+                                <td rowspan="2" style="border:1px solid #000;padding:7px;vertical-align:top;height:80px;">
+                                    <div style="font-size:14px; line-height:1.45;">
+                                        <strong style="font-size:16px;">
+                                            JSS Aviation Engineering And Maintenance Pvt. Ltd.
+                                        </strong>
+                                        <br/>
+                                        C-23/56/29, Sector-88, GB Nagar, Noida,
+                                        <br/>
+                                        India- 201301
+                                        <br/>
+                                        Contact:- +918017752717
+                                        <br/>
+                                        Ph:- +91 1203513118
+                                        <br/>
+                                        Email:-
+                                        <span style="color:#0563c1; text-decoration:underline;">
+                                            engineering@jssaviation.com
+                                        </span>
+                                        <br/>
+                                        Web:- www.jssaviation.com
+                                    </div>
+                                </td>
+
+                                <!-- CUSTOMER LABEL -->
+                                <td style="border:1px solid #000;padding:6px;font-weight:bold;vertical-align:top;height:30px;font-size:14px;">
+                                    CUSTOMER NAME
+                                </td>
+                                <td style="border:1px solid #000;padding:6px;vertical-align:top;font-size:14px;">
+                                    <t t-esc="doc.partner_id.name"/>
+                                </td>
+
+                            </tr>
+
+                            <tr>
+                                <!-- ADDRESS LABEL -->
+                                <td style="border:1px solid #000;padding:7px;font-weight:bold;vertical-align:top;height:80px;font-size:14px;">
+                                    Shipping Address:
+                                </td>
+                                <!-- ADDRESS -->
+                                <td style="border:1px solid #000;padding:5px;vertical-align:top;font-size:14px;">
+                                    <t t-if="doc.partner_shipping_addr">
+                                        <!-- STREET -->
+                                        <t t-if="doc.partner_shipping_addr.street">
+                                            <t t-esc="doc.partner_shipping_addr.street"/>
+                                        </t>
+                                        <!-- STREET 2 -->
+                                        <t t-if="doc.partner_shipping_addr.street2">
+                                            <br/>
+                                            <t t-esc="doc.partner_shipping_addr.street2"/>
+                                        </t>
+                                        <!-- CITY -->
+                                        <t t-if="doc.partner_shipping_addr.city">
+                                            <br/>
+                                            <t t-esc="doc.partner_shipping_addr.city"/>
+                                        </t>
+                                        <!-- ZIP -->
+                                        <t t-if="doc.partner_shipping_addr.zip">
+                                            -
+                                            <t t-esc="doc.partner_shipping_addr.zip"/>
+                                        </t>
+                                        <!-- STATE -->
+                                        <t t-if="doc.partner_shipping_addr.state_id">
+                                            <br/>
+                                            <t t-esc="doc.partner_shipping_addr.state_id.name"/>
+                                        </t>
+                                        <!-- COUNTRY -->
+                                        <t t-if="doc.partner_shipping_addr.country_id">
+                                            <br/>
+                                            <t t-esc="doc.partner_shipping_addr.country_id.name"/>
+                                        </t>
+                                    </t>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="3" style="border:1px solid #000;padding:4px;font-weight:bold;height:25px;vertical-align:middle;font-size:14px;">
+                                    GSTIN:- 09AAECJ9966F1Z0
+                                </td>
+                            </tr>
+                        </table>
+
+
+                <t t-set="line_count" t-value="len(doc.line_ids)"/>
+                <t t-set="empty_height" t-value="max(220 - (line_count * 25), 0)"/>
+
+                <table style="width:100%;border:1px solid #000;border-collapse:collapse;font-size:14px;table-layout:fixed;">
+                    <thead>
+                        <tr>
+                            <th style="width:4%;border:1px solid #000;padding:6px;text-align:center;vertical-align:middle;">
+                                S.NO.
+                            </th>
+                            <th style="width:18%;border:1px solid #000;padding:3px;text-align:center;vertical-align:middle;">
+                                Description
+                            </th>
+                            <th style="width:12%;border:1px solid #000;padding:3px;text-align:center;vertical-align:middle;">
+                                RO/SO/PO
+                            </th>
+                            <th style="width:10%;border:1px solid #000;padding:3px;text-align:center;vertical-align:middle;">
+                                Part No.
+                            </th>
+                            <th style="width:5%;border:1px solid #000;padding:3px;text-align:center;vertical-align:middle;">
+                                Qty
+                            </th>
+                            <th style="width:10%;border:1px solid #000;padding:3px;text-align:center;vertical-align:middle;">
+                                Batch No./<br/>Serial No.
+                            </th>
+                            <th style="width:14%;border:1px solid #000;padding:3px;text-align:center;vertical-align:middle;">
+                                CA Form no
+                            </th>
+                            <th style="width:16%;border:1px solid #000;padding:3px;text-align:center;vertical-align:middle;">
+                                Work order no.
+                            </th>
+                            <th style="width:14%;border:1px solid #000;padding:3px;text-align:center;vertical-align:middle;">
+                                Remarks
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                    <!-- COMPANY LOGO WATERMARK -->
+                    <div t-if="doc.company_id.watermark_logo"
+                         style="position:absolute;
+                                top:25%;
+                                left:0;
+                                width:100%;
+                                text-align:center;
+                                z-index:0;
+                                pointer-events:none;">
+
+                        <img t-att-src="image_data_uri(doc.company_id.watermark_logo)"
+                             style="width:750px;
+                                    max-width:75%;
+                                    height:auto;
+                                    opacity:0.30;
+                                    -webkit-filter:grayscale(100%);
+                                    filter:grayscale(100%);"/>
+                    </div>
+
+                        <t t-foreach="doc.line_ids" t-as="line">
+                            <tr>
+                                <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                    <span t-esc="line.sr_no"/>
+                                </td>
+
+                                <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                    <span t-esc="line.description"/>
+                                </td>
+
+                                <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                    <span t-esc="line.ro_so_po_no"/><br/>
+                                    <b>Dt.-</b> <span t-esc="line.ro_so_po_date.strftime('%d/%m/%Y') if line.ro_so_po_date else ''"/>
+                                </td>
+
+                                <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                    <span t-esc="line.product_id.default_code or ''"/>
+                                </td>
+
+                                <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                    <span t-esc="line.quantity"/>
+                                </td>
+
+                                <td style="border-left:1px solid #000; border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                    <span t-esc="line.batch_no_serial_no"/>
+                                </td>
+
+                                <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                    <span t-esc="line.ca_form_no"/>
+                                </td>
+
+                                <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                    <span t-esc="line.work_order_no"/>
+                                </td>
+
+                                <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                    <span t-esc="line.remark"/>
+                                </td>
+                            </tr>
+                        </t>
+
+                        <tr t-att-style="'height:%spx;' % empty_height">
+                            <td style="border-left:1px solid #000;border-right:1px solid #000;border-top:0;border-bottom:0;"></td>
+                            <td style="border-left:1px solid #000;border-right:1px solid #000;border-top:0;border-bottom:0;"></td>
+                            <td style="border-left:1px solid #000;border-right:1px solid #000;border-top:0;border-bottom:0;"></td>
+                            <td style="border-left:1px solid #000;border-right:1px solid #000;border-top:0;border-bottom:0;"></td>
+                            <td style="border-left:1px solid #000;border-right:1px solid #000;border-top:0;border-bottom:0;"></td>
+                            <td style="border-left:1px solid #000;border-right:1px solid #000;border-top:0;border-bottom:0;"></td>
+                            <td style="border-left:1px solid #000;border-right:1px solid #000;border-top:0;border-bottom:0;"></td>
+                            <td style="border-left:1px solid #000;border-right:1px solid border-top:0;border-bottom:0;"></td>
+                            <td style="border-left:1px solid #000;border-right:1px solid #000;border-top:0;border-bottom:0;"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table style="width:100%; border-collapse:collapse; margin-top:5px;">
+                        <tr>
+                            <!-- LEFT SIDE -->
+                            <td style="width:50%; vertical-align:top; text-align:left; border:none;">
+                                <div style="font-size:14px; font-weight:bold;">
+                                    Regards,<br/>
+                                    For JSS Aviation Engineering and Maintenance Pvt Ltd.<br/><br/>
+                                    <div style="margin-top:15px;">
+                                        <span style="font-weight:normal;margin-top:40px;margin-left:25px;font-size:13px;"><t t-esc="env.user.name"/></span><br/><br/>
+                                        AUTHORIZED SIGNATORY
+                                    </div>
+                                </div>
+                            </td>
+
+                                <!-- RIGHT SIDE -->
+                            <td style="width:50%; vertical-align:top; text-align:left; border:none; padding-left:150px;">
+
+                                <div style="font-size:14px; font-weight:bold;">
+                                    Received By:
+                                </div>
+
+                                <div style="margin-top:8px; font-size:14px; font-weight:bold;">
+                                    Date:
+                                </div>
+
+                                <div style="margin-top:56px; font-size:14px; font-weight:bold;">
+                                    JSS/STORE/12, ISSUE: 02, REV: 01, DT:- JULY 2026
+                                </div>
+
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+            </t>
+        </t>
+
+    </template>
+
+
+
+
+</odoo>

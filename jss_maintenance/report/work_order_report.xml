@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+     <template id="jss_work_order_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="position:relative;">
+
+                    <!-- Keep report content above the watermark -->
+                    <div style="position:relative;z-index:1;">
+
+                    <!-- HEADER -->
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:8px;">
+                        <tr>
+                            <!-- LOGO -->
+                            <td style="width:22%;border:1px solid #000;text-align:center;vertical-align:middle;height:80px;">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-width:125px;max-height:90px;"/>
+                            </td>
+                            <!-- COMPANY NAME -->
+                            <td style="width:78%;border:1px solid #000;text-align:center;vertical-align:middle;color:#13007b">
+<!--                            <td style="width:78%;border:1px solid #000;text-align:center;vertical-align:middle;">-->
+                                <div style="font-size:21px;font-weight:bold;">
+                                    JSS AVIATION
+                                </div>
+                                <div style="font-size:21px;font-weight:bold;">
+                                    ENGINEERING &amp; MAINTENANCE PVT. LTD.
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+
+                    <!-- WORK ORDER TITLE -->
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:4px;">
+                        <tr>
+                            <td style="border:1px solid #000;text-align:center;font-size:17px;font-weight:bold;padding:5px;">
+                                WORK ORDER
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- BASIC INFORMATION -->
+                    <table style="width:100%;border-collapse:collapse;font-size:15px;margin-bottom:5px;">
+                        <!-- CUSTOMER -->
+                        <tr>
+                            <td style="width:19%;border:1px solid #000;padding:4px;font-weight:bold;">
+                                Customer
+                            </td>
+                            <td style="width:27%;border:1px solid #000;padding:4px;">
+                                <span t-field="doc.partner_id"/>
+                            </td>
+
+                            <td style="width:17%;border:1px solid #000;padding:4px;font-weight:bold;">
+                                RO/SO/PO No.<br></br>
+                                Date
+                            </td>
+                            <td style="width:37%;border:1px solid #000;padding:4px;">
+                                <span t-field="doc.ro_so_po_no"/><br></br>
+                                <span t-field="doc.ro_so_po_date"/>
+                            </td>
+                        </tr>
+
+
+                        <!-- DATES -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                JSS Work order No
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.order_no"/>
+                            </td>
+
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Work order Date
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.work_order_date"/>
+                            </td>
+                        </tr>
+
+                        <!-- PART / WORK ORDER DATE -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Part No
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.product_id.default_code"/>
+                            </td>
+
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Serial No
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.serial_no"/>
+                            </td>
+                        </tr>
+
+                        <!-- DESCRIPTION / SERIAL -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Description
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.description"/>
+                            </td>
+
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Qty.
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.quantity"/>
+                            </td>
+                        </tr>
+
+                        <!-- CMM -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                CMM No Rev No Dt
+                            </td>
+                            <td style="border:1px solid #000; padding:4px;">
+                                <t t-if="doc.cmm_no or doc.cmm_rev_no or doc.cmm_date">
+                                    <span t-esc="doc.cmm_no or ''"/>
+                                    <t t-if="doc.cmm_rev_no">
+                                        - REV - <span t-esc="doc.cmm_rev_no"/>
+                                    </t>
+                                    <t t-if="doc.cmm_date">
+                                        <br/>
+                                        DATED -
+                                        <span t-field="doc.cmm_date" t-options='{"format": "dd/MM/yyyy"}'/>
+                                    </t>
+                                </t>
+                                <t t-else="">------</t>
+                            </td>
+
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Manufacturer
+                            </td>
+                            <td style="border:1px solid #000;padding:4px;">
+                                <span t-esc="doc.manufacturer or '-------'"/>
+                            </td>
+                        </tr>
+
+
+                        <!-- REASON / MANUFACTURER -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Reason for removal
+                            </td>
+                            <td colspan="3" style="border:1px solid #000;padding:4px;">
+                                <span t-field="doc.reason_removal"/>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                    <!-- ================================================= -->
+                    <!-- ISSUED / ACCEPTED -->
+                    <!-- ================================================= -->
+                    <table style="width:100%;border-collapse:collapse;font-size:15px;margin-bottom:6px;">
+                        <tr>
+                            <td style="width:19%;border:1px solid #000;padding:4px;font-weight:bold;">
+                                Issued By: Name
+                                <br/>
+                                (Planning Department)
+                            </td>
+                            <td style="width:27%;border:1px solid #000;padding:4px;">
+                                <span t-field="doc.issue_by"/>
+                            </td>
+
+                            <td style="width:17%;border:1px solid #000;padding:4px;font-weight:bold;">
+                                Accepted By: Name
+                                <br/>
+                                (Certifying staff)
+                            </td>
+                            <td style="width:37%;border:1px solid #000;padding:4px;">
+                                <span t-field="doc.accept_by"/>
+                            </td>
+                        </tr>
+
+                        <!-- SIGNATURE -->
+                        <tr>
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Sign
+                            </td>
+                            <td style="border:1px solid #000;height:38px;">
+                            </td>
+
+                            <td style="border:1px solid #000;padding:4px;font-weight:bold;">
+                                Sign
+                            </td>
+                            <td style="border:1px solid #000;height:38px;">
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- ================================================= -->
+                    <!-- CONDITION / ACTION -->
+                    <!-- ================================================= -->
+                    <table style="width:100%;height:484px;border-collapse:collapse;font-size:15px;table-layout:fixed;border:1px solid #000;">
+                        <thead>
+                            <tr>
+                                <th style="width:10%;border:1px solid #000;padding:8px;text-align:center;vertical-align:middle;">
+                                    S/N
+                                </th>
+
+                                <th style="width:40%;border:1px solid #000;padding:8px;text-align:center;vertical-align:middle;">
+                                    CONDITION
+                                </th>
+
+                                <th style="width:50%;border:1px solid #000;padding:8px;text-align:center;vertical-align:middle;">
+                                    ACTION TO BE TAKEN
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <!-- COMPANY LOGO WATERMARK -->
+                    <div t-if="doc.company_id.watermark_logo"
+                         style="position:absolute;
+                                top:25%;
+                                left:0;
+                                width:100%;
+                                text-align:center;
+                                z-index:0;
+                                pointer-events:none;">
+
+                        <img t-att-src="image_data_uri(doc.company_id.watermark_logo)"
+                             style="width:750px;
+                                    max-width:75%;
+                                    height:auto;
+                                    opacity:0.30;
+                                    -webkit-filter:grayscale(100%);
+                                    filter:grayscale(100%);"/>
+                    </div>
+
+                    <!-- CONDITION SERIAL NUMBERS -->
+                            <t t-set="condition_snos" t-value="doc.condition_line_ids.mapped('sr_no')"/>
+
+                            <!-- ACTION SERIAL NUMBERS -->
+                            <t t-set="action_snos" t-value="doc.action_line_ids.mapped('sr_no')"/>
+
+                            <!-- COMBINE SERIAL NUMBERS -->
+                            <t t-set="all_snos" t-value="sorted(set(condition_snos + action_snos))"/>
+
+                            <!-- ACTUAL DATA ROWS -->
+                            <t t-foreach="all_snos" t-as="sr_no">
+
+                                <!-- Find condition -->
+                                <t t-set="condition_line" t-value="doc.condition_line_ids.filtered(lambda x: x.sr_no == sr_no)[:1]"/>
+
+                                <!-- Find action -->
+                                <t t-set="action_line" t-value="doc.action_line_ids.filtered(lambda x: x.sr_no == sr_no)[:1]"/>
+
+                                <tr style="height:1px;">
+                                    <!-- S/N -->
+                                    <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                        <span t-esc="sr_no"/>
+                                    </td>
+                                    <!-- CONDITION -->
+                                    <td style="border-left:0;border-right:1px solid #000;padding:4px;text-align:left;vertical-align:top;word-wrap:break-word;">
+                                        <span t-if="condition_line" t-field="condition_line.description"/>
+                                    </td>
+                                    <!-- ACTION -->
+                                    <td style="border-left:0;border-right:1px solid #000;padding:8px;text-align:left;vertical-align:top;word-wrap:break-word;">
+                                        <span t-if="action_line" t-field="action_line.description"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <!-- REMAINING / BLANK SPACE -->
+                            <tr style="height:100%;">
+                                <td style="border-left:1px solid #000;border-right:1px solid #000;border-bottom:1px solid #000;padding:0;height:100%;"></td>
+                                <td style="border-right:1px solid #000;border-bottom:1px solid #000;padding:0;height:100%;"></td>
+                                <td style="border-right:1px solid #000;border-bottom:1px solid #000;padding:0;height:100%;"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- FOOTER -->
+                    <div style="margin-top:20px;font-size:15px;font-weight:bold;margin-left:20px;">
+                        JSS/ENGG/01, Issue: 02, Rev: 01, DT: JULY 2026
+                    </div>
+
+                    <!-- PRINTING USER AND DATE/TIME -->
+                    <div style="margin-top:5px;font-size:10px;text-align:right;font-weight:normal;">
+                        Printed On:
+                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/>
+                    </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

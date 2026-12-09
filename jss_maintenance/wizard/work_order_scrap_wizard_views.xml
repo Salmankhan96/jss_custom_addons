@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <record id="view_jss_work_order_scrap_wizard_form" model="ir.ui.view">
+        <field name="name">jss.work.order.scrap.form</field>
+        <field name="model">jss.work.order.scrap</field>
+        <field name="arch" type="xml">
+            <form string="Scrap Work Order">
+                <sheet>
+                   <div class="text-center mb-3">
+                        <h3 style="color:#13007b;font-weight:bold;text-decoration:underline;text-decoration-color:#13007b;text-decoration-thickness:2px;text-underline-offset:7px;">
+                            Scrap Work Order
+                        </h3>
+
+                        <p class="text-muted" style="color:#660033;font-weight:bold;">
+                            Please provide a reason before scrapping this work order.
+                        </p>
+                    </div>
+
+                    <group>
+                        <field name="work_order_id" options='{"no_open": True, "no_create": True}'/>
+                        <field name="scrap_reason" placeholder="Enter scrap reason..." nolabel="1"/>
+                    </group>
+
+                </sheet>
+
+                <footer>
+                    <button name="action_confirm_scrap" string="Confirm" type="object" class="btn-info"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+
+            </form>
+
+        </field>
+    </record>
+
+</odoo>

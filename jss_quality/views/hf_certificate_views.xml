@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_hf_certificate_list" model="ir.ui.view">
+        <field name="name">hf.certificate.list</field>
+        <field name="model">jss.hf.certificate</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="designation"/>
+                <field name="completion_date"/>
+                <field name="issue_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hf_certificate_form" model="ir.ui.view">
+        <field name="name">hf.certificate.form</field>
+        <field name="model">jss.hf.certificate</field>
+        <field name="arch" type="xml">
+            <form string="HF Certificate">
+
+                <header>
+                    <button name="action_print_certificate"
+                            string="Print Certificate"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Employee Information">
+                            <field name="employee_id"/>
+                            <field name="designation"/>
+                        </group>
+
+                        <group string="Training Information">
+                            <field name="completion_date"/>
+                            <field name="issue_date"/>
+                        </group>
+                    </group>
+
+
+                    <group string="Authorized Signatories">
+                        <group>
+                            <field name="compliance_manager"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hf_certificate" model="ir.actions.act_window">
+        <field name="name">HF Certificates</field>
+        <field name="res_model">jss.hf.certificate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+     <menuitem id="menu_hf_certificate"
+              name="HF Certificates"
+              parent="menu_training_certificate"
+              action="action_hf_certificate"
+              sequence="12"/>
+
+
+</odoo>

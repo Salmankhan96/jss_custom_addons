@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Main List View -->
+    <record id="view_cabin_attached_list" model="ir.ui.view">
+        <field name="name">cabin.attached.list</field>
+        <field name="model">cabin.attached</field>
+        <field name="arch" type="xml">
+            <list string="Cabin Attached">
+                <field name="work_order_id"/>
+                <field name="operator_id"/>
+                <field name="operator_wo_no"/>
+                <field name="operator_issue_date"/>
+                <field name="issue_date"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Main Form View -->
+    <record id="view_cabin_attached_form" model="ir.ui.view">
+        <field name="name">cabin.attached.form</field>
+        <field name="model">cabin.attached</field>
+        <field name="arch" type="xml">
+            <form string="Cabin Attached">
+                 <header>
+                    <button name="action_print_cabin_attached_list" string="Print Attached List" type="object" class="btn-info" icon="fa-eye"/>
+                </header>
+                <sheet>
+                    <div style="display:flex;align-items:center;justify-content:center;margin-bottom:34px;">
+                        <span style="color:#017E84;font-size:16px;margin-right:8px;">❁</span>
+                        <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-right:12px;"/>
+                        <span style="color:#017E84;font-size:14px;margin-right:8px;">★</span>
+                        <h4 style="color:#017E84;font-weight:500;letter-spacing:2px;margin:0;text-decoration:underline;text-decoration-color:#017E84;text-decoration-thickness:2px;text-underline-offset:7px;">
+                            ATTACHED LIST
+                        </h4>
+                        <span style="color:#017E84;font-size:14px;margin-left:8px;">★</span>
+                        <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-left:12px;"/>
+                        <span style="color:#017E84;font-size:16px;margin-left:8px;">❁</span>
+                    </div>
+                    <group>
+                        <group string="Operator Details">
+                            <field name="operator_id"/>
+                            <field name="operator_wo_no"/>
+                            <field name="operator_issue_date"/>
+                        </group>
+
+                        <group string="AMO Details">
+                            <field name="aircraft_type"/>
+                            <field name="work_order_id"/>
+                            <field name="issue_date"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Attached List Items">
+
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sr_no"/>
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="product_qty"/>
+                                </list>
+                            </field>
+
+                        </page>
+                    </notebook>
+
+                </sheet>
+                 <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+
+
+    <!-- Main Window Action -->
+    <record id="action_cabin_attached" model="ir.actions.act_window">
+        <field name="name">Cabin Attached</field>
+        <field name="res_model">cabin.attached</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+
+
+</odoo>

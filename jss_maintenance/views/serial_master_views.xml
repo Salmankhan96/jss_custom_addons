@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <record id="view_serial_master_list" model="ir.ui.view">
+        <field name="name">serial.master.list</field>
+        <field name="model">serial.master</field>
+        <field name="arch" type="xml">
+            <list string="Serial Master">
+                <field name="default_code"/>
+                <field name="product_id" context="{'display_default_code': False}"/>
+                <field name="serial_number" string="Serial No."/>
+                <field name="manufacturing_date"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="last_hst_date" string="Last HST"/>
+                <field name="hst_due_date" string="HST Due On"/>
+            </list>
+        </field>
+    </record>
+
+
+   <record id="view_serial_master_form" model="ir.ui.view">
+    <field name="name">serial.master.form</field>
+    <field name="model">serial.master</field>
+    <field name="arch" type="xml">
+        <form string="Serial Master">
+            <sheet>
+                 <div style="display:flex;align-items:center;justify-content:center;margin-bottom:54px;">
+                     <span style="color:#017E84;font-size:16px;margin-right:8px;">❀</span>
+                        <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-right:12px;"></span>
+                        <span style="color:#017E84;font-size:14px;margin-right:8px;">★</span>
+                        <h4 style="color:#017E84;font-weight:500;letter-spacing:2px;margin:0;text-decoration:underline;text-decoration-color:#017E84;text-decoration-thickness:2px;text-underline-offset:7px;">
+                            SERIAL MASTER
+                        </h4>
+                        <span style="color:#017E84;font-size:14px;margin-left:8px;">★</span>
+                        <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-left:12px;"></span>
+                        <span style="color:#017E84;font-size:16px;margin-left:8px;">❀</span>
+                    </div>
+
+                <group>
+                    <group>
+                        <field name="partner_id" string="Customer" options='{"no_open": True, "no_create": True}'/>/>
+                        <field name="product_id" string="Part No." options='{"no_open": True, "no_create": True}'/>/>
+                        <field name="manufacturing_date"/>
+                    </group>
+                    <group>
+                        <field name="serial_number"/>
+                        <field name="scrap_date"/>
+                    </group>
+                </group>
+
+                <group string="Update HST &amp; OH Info" invisible="mro_category != 'cylinder'">
+                    <group>
+                        <field name="last_oh_date"/>
+                        <field name="last_hst_date"/>
+                    </group>
+                    <group>
+                        <field name="oh_due_date"/>
+                        <field name="hst_due_date"/>
+                    </group>
+                </group>
+
+                <notebook>
+                    <page string="Sub Components" name="serial_lines">
+                        <field name="line_ids">
+                            <list editable="bottom">
+                                <field name="sr_number"/>
+                                <field name="product_id" options='{"no_open": True, "no_create": True}'/>/>
+                                <field name="serial_number"/>
+                                <field name="manufacturing_date"/>
+                                <field name="scrap_date"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </sheet>
+            <chatter/>
+        </form>
+    </field>
+</record>
+
+    <record id="view_serial_master_search" model="ir.ui.view">
+        <field name="name">serial.master.search</field>
+        <field name="model">serial.master</field>
+        <field name="arch" type="xml">
+            <search string="Search Serial Master">
+                <field name="default_code" string="Part No."/>
+                <field name="partner_id" string="Customer"/>
+                <field name="serial_number" string="Serial No."/>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_serial_master" model="ir.actions.act_window">
+        <field name="name">Serial Master</field>
+        <field name="res_model">serial.master</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

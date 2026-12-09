@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_induction_certificate_user,induction.certificate.user,model_jss_induction_certificate,base.group_user,1,1,1,1
+access_moe_certificate_user,moe.certificate.user,model_jss_moe_certificate,base.group_user,1,1,1,1
+access_sms_certificate_user,sms.certificate.user,model_jss_sms_certificate,base.group_user,1,1,1,1
+access_hf_certificate_user,hf.certificate.user,model_jss_hf_certificate,base.group_user,1,1,1,1
+access_car145_certificate_user,car145.certificate.user,model_jss_car145_certificate,base.group_user,1,1,1,1

@@ -1,0 +1,30 @@
+<odoo>
+
+    <record id="jss_users_role" model="ir.module.category">
+        <field name="name">JSS Users Role</field>
+        <field name="sequence">25</field>
+    </record>
+
+    <record id="planning_user" model="res.groups">
+        <field name="name">Planning</field>
+        <field name="category_id" ref="jss_maintenance.jss_users_role"/>
+    </record>
+
+    <record id="maintenance_user" model="res.groups">
+        <field name="name">Maintenance</field>
+        <field name="category_id" ref="jss_maintenance.jss_users_role"/>
+    </record>
+
+    <record id="store_user" model="res.groups">
+        <field name="name">Store</field>
+        <field name="category_id" ref="jss_maintenance.jss_users_role"/>
+    </record>
+
+    <record id="quality_user" model="res.groups">
+        <field name="name">Quality</field>
+        <field name="category_id" ref="jss_maintenance.jss_users_role"/>
+    </record>
+
+
+
+</odoo>

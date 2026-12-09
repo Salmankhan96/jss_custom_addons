@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ========================================================= -->
+    <!-- WORK ORDER LIST VIEW -->
+    <!-- ========================================================= -->
+    <record id="view_jss_work_order_list" model="ir.ui.view">
+        <field name="name">jss.work.order.list</field>
+        <field name="model">jss.work.order</field>
+        <field name="arch" type="xml">
+            <list string="Work Orders">
+                <field name="work_order_date" string="Date"/>
+                <field name="order_no" string="Work Order No."/>
+                <field name="product_id" string="Part No."/>
+                <field name="serial_no"/>
+                <field name="quantity"/>
+                <field name="partner_id"/>
+                <field name="ro_so_po_no" string="RO Number"/>
+                <field name="state"
+                       string="W.O Status"
+                       widget="badge"
+                       decoration-info="state == 'open'"
+                       decoration-danger="state == 'scrap'"
+                       decoration-warning="state == 'return'"
+                       decoration-success="state == 'close'"/>
+
+                <field name="delivery_status"
+                       string="Delivery Status"
+                       widget="badge"
+                       decoration-warning="delivery_status == 'pending'"
+                       decoration-success="delivery_status == 'delivered'"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- WORK ORDER FORM VIEW -->
+    <!-- ========================================================= -->
+    <record id="view_jss_work_order_form" model="ir.ui.view">
+        <field name="name">jss.work.order.form</field>
+        <field name="model">jss.work.order</field>
+        <field name="arch" type="xml">
+            <form string="Work Order">
+                <header>
+                    <button name="action_print_work_order" string="Print Work Order" type="object" class="btn-primary" groups="jss_maintenance.maintenance_user,jss_maintenance.planning_user,base.group_system" icon="fa-eye"/>
+                    <button name="%(jss_maintenance.action_ca_form1)d" string="CA Form 1" type="action" class="btn-primary" />
+                    <button name="action_open_scrap_wizard" string="Scrap" type="object" class="btn-danger" icon="fa-trash" invisible="state in ['scrap','close','return']"/>
+                    <button name="action_open_return_wizard" string="RETURN AS IT IS" type="object" class="btn-primary" icon="fa-undo" invisible="state in ['close','return','scrap']"/>
+                    <button name="action_create_indent" string="Create Indent" type="object" class="btn-warning" icon="fa-plus-square" invisible="state in ['close','return','scrap'] or order_type == 'inspected'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,scrap,return,close"/>
+                </header>
+                <sheet>
+                    <div style="display:flex;align-items:center;justify-content:center;margin-bottom:54px;">
+                        <span style="color:#017E84;font-size:16px;margin-right:8px;">❁</span>
+                        <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-right:12px;"/>
+                        <span style="color:#017E84;font-size:14px;margin-right:8px;">★</span>
+                        <h4 style="color:#017E84;font-weight:500;letter-spacing:2px;margin:0;text-decoration:underline;text-decoration-color:#017E84;text-decoration-thickness:2px;text-underline-offset:7px;">
+                            WORK ORDER
+                        </h4>
+                        <span style="color:#017E84;font-size:14px;margin-left:8px;">★</span>
+                        <span style="width:80px;height:1px;background:#017E84;display:inline-block;margin-left:12px;"/>
+                        <span style="color:#017E84;font-size:16px;margin-left:8px;">❁</span>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" options='{"no_open": True, "no_create": True}' readonly="edit == False"/>
+                            <field name="work_order_type" readonly="edit == False"/>
+                            <field name="order_no" readonly="1"/>
+                            <field name="product_id" options='{"no_open": True, "no_create": True}' readonly="edit == False"/>
+                            <field name="description" readonly="1"/>
+                            <field name="cmm_no" readonly="edit == False"/>
+                            <field name="cmm_rev_no" readonly="edit == False"/>
+                        </group>
+                        <group>
+                            <div class="o_row" style="color:black !important;">
+                                <label for="ro_so_po_no"/>
+                                <field name="ro_so_po_no" class="oe_inline" readonly="edit == False"/>
+                                <span>Date:</span>
+                                <field name="ro_so_po_date" class="oe_inline" nolabel="1" readonly="edit == False"/>
+                            </div>
+                            <field name="work_order_date" readonly="edit == False"/>
+                            <field name="serial_no" readonly="edit == False"/>
+                            <field name="quantity" readonly="edit == False"/>
+                            <field name="cmm_date" readonly="edit == False"/>
+                            <field name="manufacturer" readonly="1"/>
+                            <field name="order_type"/>
+                        </group>
+                    </group>
+
+                    <!-- REASON FOR REMOVAL -->
+                        <group>
+                            <group>
+                                <field name="reason_removal" readonly="edit == False"/>
+                            </group>
+                        <group/>
+                        </group>
+
+
+                    <!-- ISSUED / ACCEPTED -->
+                    <group col="2">
+                        <group col="2">
+                            <field name="issue_by"
+                                   readonly="1"
+                                   options='{"no_open": True, "no_create": True}'/>
+                        </group>
+
+                        <group col="2">
+                            <field name="accept_by"
+                                   readonly="edit == False"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Scrap Information" invisible="state != 'scrap'">
+                            <field name="scrap_reason" readonly="1"/>
+                        </group>
+                    <group/>
+                    </group>
+
+                    <group>
+                        <group string="Return As It Is Information" invisible="state != 'return'">
+                            <field name="return_reason" readonly="1"/>
+                        </group>
+                    <group/>
+                    </group>
+
+                    <!-- CONDITION / ACTION -->
+                    <notebook groups="jss_maintenance.maintenance_user,base.group_system">
+                        <page string="Condition Detail">
+                            <field name="condition_line_ids" nolabel="1" readonly="edit == False">
+                                <list editable="bottom" create="1" delete="1">
+                                    <field name="sr_no" string="Sr.No."/>
+                                    <field name="condition_id" string="Header"/>
+                                    <field name="description" string="Description"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- ACTION TO BE TAKEN -->
+                        <page string="Action to be taken">
+                            <field name="action_line_ids" nolabel="1" readonly="edit == False">
+                                <list editable="bottom" create="1" delete="1">
+                                    <field name="sr_no" string="Sr.No."/>
+                                    <field name="action_id" string="Header"/>
+                                    <field name="description" string="Description"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Address">
+                            <group>
+                                <group>
+                                    <label for="street" string="Address"/>
+                                    <div class="o_address_format">
+                                        <field name="street" placeholder="Street..." class="o_address_street"/>
+                                        <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                                        <field name="city" placeholder="City" class="o_address_city"/>
+                                        <field name="state_id" class="o_address_state" placeholder="State" options="{'no_open': True, 'no_quick_create': True}" context="{'default_country_id': country_id}"/>
+                                        <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                                        <field name="country_id" placeholder="Country" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ACTION -->
+    <record id="action_jss_work_order" model="ir.actions.act_window">
+        <field name="name">Work Order</field>
+        <field name="res_model">jss.work.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

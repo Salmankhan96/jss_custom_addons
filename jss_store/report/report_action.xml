@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+        <!-- CA FORM1 Landscape Paper Format -->
+    <record id="paperformat_delivery_note_landscape" model="report.paperformat">
+        <field name="name">Delivery Note Landscape</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">6</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+<!-- Delivery Note Report Action -->
+    <record id="action_report_delivery_note" model="ir.actions.report">
+        <field name="name">Delivery Note</field>
+        <field name="model">delivery.note</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">jss_store.delivery_note_report</field>
+        <field name="report_file">jss_store.delivery_note_report</field>
+        <field name="binding_type">report</field>
+
+         <!-- Landscape Paper Format -->
+        <field name="paperformat_id" ref="paperformat_delivery_note_landscape"/>
+    </record>
+
+
+
+            <!-- Requisition Material Issue Landscape Paper Format -->
+    <record id="paperformat_requisition_material_issue_landscape" model="report.paperformat">
+        <field name="name">Requisition Material Issue Landscape</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">6</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- Requisition/Material Issue Report Action -->
+    <record id="action_report_requisition_material_issue" model="ir.actions.report">
+        <field name="name">Requisition/Material Issue</field>
+        <field name="model">requisition.slip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">jss_store.requisition_material_issue_report</field>
+        <field name="report_file">jss_store.requisition_material_issue_report</field>
+        <field name="binding_type">report</field>
+
+         <!-- Landscape Paper Format -->
+        <field name="paperformat_id" ref="paperformat_requisition_material_issue_landscape"/>
+    </record>
+
+<!--        GRN Report Action -->
+    <record id="action_report_grn" model="ir.actions.report">
+        <field name="name">Goods Receipt Note</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">jss_store.report_grn_document</field>
+        <field name="report_file">jss_store.report_grn_document</field>
+        <field name="binding_type">report</field>
+
+        <!-- Landscape Paper Format -->
+        <field name="paperformat_id" ref="paperformat_delivery_note_landscape"/>
+    </record>
+
+</odoo>

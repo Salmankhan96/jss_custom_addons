@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="report_grn_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+
+                    <div class="page">
+                    <table style="width:100%;border-collapse:collapse;margin-bottom:2px;">
+                        <tr>
+                            <!-- LOGO -->
+                            <td style="width:22%;border:1px solid #000;text-align:center;vertical-align:middle;height:80px;">
+                                <img t-if="o.company_id.logo"
+                                     t-att-src="image_data_uri(o.company_id.logo)"
+                                     style="max-width:125px;max-height:90px;"/>
+                            </td>
+                            <!-- COMPANY NAME -->
+                           <td style="width:78%;border:1px solid #000;text-align:center;vertical-align:middle;color:#13007b">
+                                <div style="font-size:21px;font-weight:bold;">
+                                    JSS AVIATION
+                                </div>
+                                <div style="font-size:21px;font-weight:bold;">
+                                    ENGINEERING AND MAINTENANCE PVT. LTD.
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                        <!-- Report Title -->
+                         <table style="width:100%;border-collapse:collapse;margin-bottom:2px;">
+                            <tr>
+                                <td style="border:1px solid #000;text-align:center;font-size:17px;font-weight:bold;padding:2px;">
+                                    GOODS RECEIPT NOTE
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Receipt Information -->
+                         <table style="width:100%; border-collapse:collapse; font-size:13px; margin-bottom:2px; table-layout:fixed;">
+                            <colgroup>
+                                <col style="width:50%;"/>
+                                <col style="width:18%;"/>
+                                <col style="width:32%;"/>
+                            </colgroup>
+
+                            <tr>
+                                <td colspan="1" style="border:1px solid #000; padding:6px; font-weight:bold; height:35px; vertical-align:middle;font-size:14px;">
+                                   Customer Name:-
+                                    <span style="font-weight:normal; margin-left:10px;font-size:14px;">
+                                        <t t-esc="o.partner_id.name"/>
+                                    </span>
+
+                                </td>
+                                <!-- DATE -->
+                                <td colspan="2"
+                                    style="border:1px solid #000; padding:6px; font-weight:bold; height:35px; vertical-align:middle;font-size:14px;">
+                                   GRN Number:-
+                                    <span style="font-weight:normal; margin-left:10px;font-size:14px;">
+                                         <t t-esc="o.name"/>
+                                    </span>
+                                </td>
+                            </tr>
+
+                             <tr>
+                                <td colspan="1" style="border:1px solid #000; padding:6px; font-weight:bold; height:35px; vertical-align:middle;font-size:14px;">
+                                   PO Number:-
+                                    <span style="font-weight:normal; margin-left:10px;font-size:14px;">
+                                        <t t-esc="o.origin"/>
+                                    </span>
+
+                                </td>
+                                <!-- DATE -->
+                                <td colspan="2"
+                                    style="border:1px solid #000; padding:6px; font-weight:bold; height:35px; vertical-align:middle;font-size:14px;">
+                                   GRN Date:-
+                                    <span style="font-weight:normal; margin-left:10px;font-size:14px;">
+                                        <span t-field="o.received_date" t-options='{"widget":"date","format":"dd/MM/yyyy"}'/>
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </table>
+                         <table style="width:100%;border:1px solid #000;border-collapse:collapse;font-size:14px;table-layout:fixed;">
+                    <thead>
+                        <tr>
+                            <th style="width:4%;border:1px solid #000;padding:6px;text-align:center;font-weight:bold;vertical-align:middle;">
+                                S.NO.
+                            </th>
+                            <th style="width:12%;border:1px solid #000;padding:3px;text-align:center;font-weight:bold;vertical-align:middle;">
+                                Part No.
+                            </th>
+                            <th style="width:18%;border:1px solid #000;padding:3px;text-align:center;font-weight:bold;vertical-align:middle;">
+                                Description
+                            </th>
+                            <th style="width:14%;border:1px solid #000;padding:3px;text-align:center;font-weight:bold;vertical-align:middle;">
+                               Batch No./Lot No./Serial No.
+                            </th>
+                            <th style="width:10%;border:1px solid #000;padding:3px;text-align:center;font-weight:bold;vertical-align:middle;">
+                                Qty
+                            </th>
+                            <th style="width:5%;border:1px solid #000;padding:3px;text-align:center;font-weight:bold;vertical-align:middle;">
+                                Unit
+                            </th>
+                            <th style="width:10%;border:1px solid #000;padding:3px;text-align:center;font-weight:bold;vertical-align:middle;">
+                                SO/PO/RO NO.
+                            </th>
+                            <th style="width:14%;border:1px solid #000;padding:3px;text-align:center;font-weight:bold;vertical-align:middle;">
+                                Remarks
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <t t-set="counter" t-value="0"/>
+
+                        <t t-foreach="o.move_ids" t-as="move">
+                            <t t-foreach="move.move_line_ids" t-as="line">
+
+                                <t t-set="counter" t-value="counter + 1"/>
+
+                                <tr>
+                                    <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                        <span t-esc="counter"/>
+                                    </td>
+
+                                    <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                        <span t-field="move.product_id.default_code"/>
+                                    </td>
+
+                                    <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                        <span t-field="move.product_id.name"/>
+                                    </td>
+
+                                    <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                        <span t-if="line.lot_id" t-field="line.lot_id.name"/>
+                                    </td>
+
+                                    <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                        <span t-field="line.quantity"/>
+                                    </td>
+
+                                    <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                        <span t-field="line.product_uom_id"/>
+                                    </td>
+
+                                    <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                        <span t-field="o.origin"/>
+                                    </td>
+
+                                    <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">
+                                        <span t-field="move.remarks"/>
+                                    </td>
+                                </tr>
+
+                            </t>
+                        </t>
+
+<!--                         Empty rows for the printed format -->
+                        <t t-if="counter &lt; 15">
+                                    <t t-foreach="range(15 - counter)" t-as="empty_row">
+                                        <tr>
+                                            <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;">&#160;</td>
+                                            <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;"></td>
+                                            <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;"></td>
+                                            <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;"></td>
+                                            <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;"></td>
+                                            <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;"></td>
+                                            <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;"></td>
+                                            <td style="border-left:1px solid #000;border-right:1px solid #000;padding:4px;text-align:center;vertical-align:top;word-wrap:break-word;"></td>
+                                        </tr>
+                                    </t>
+                                </t>
+
+                    </tbody>
+                </table>
+
+                        <!-- Received By -->
+                        <div style="margin-left:20px;margin-top:25px;font-weight:bold;">
+                            Received By: <span style="font-weight:normal;"><t t-esc="env.user.name"/></span>
+                            <br/>
+                            Designation:
+                            <br/>
+                            Sign:
+                        </div>
+
+                        <!-- Document Reference -->
+                        <div style="margin-left:60%;margin-top:10px;font-weight:bold;">
+                            JSS/STORE/01, ISSUE 02, REV: 01, DT:- JULY 2026
+                        </div>
+
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
