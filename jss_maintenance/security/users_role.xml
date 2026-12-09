@@ -25,6 +25,11 @@
         <field name="category_id" ref="jss_maintenance.jss_users_role"/>
     </record>
 
+    <record id="group_show_apps_menu" model="res.groups">
+        <field name="name">Apps Menu</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
 
 
 </odoo>

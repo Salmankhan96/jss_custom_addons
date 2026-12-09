@@ -112,8 +112,10 @@
 <!--    Contact end here-->
 
 <!--    Invisible Apps menu-->
-    <record id="base.menu_management" model="ir.ui.menu">
-        <field name="active">True</field>
+  <record id="base.menu_management" model="ir.ui.menu">
+        <field name="active" eval="True"/>
+        <field name="groups_id"
+               eval="[(6, 0, [ref('jss_maintenance.group_show_apps_menu')])]"/>
     </record>
 <!--    Apps end here-->
 
