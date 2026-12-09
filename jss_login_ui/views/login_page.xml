@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+     <template id="my_web_title" inherit_id="web.layout">
+        <xpath expr="//title" position="replace">
+            <title>JSS AVIATION  <t t-esc="title"/></title>
+        </xpath>
+    </template>
+
+     <template id="my_favicon" inherit_id="web.layout">
+        <xpath expr="//link[@rel='shortcut icon']" position="replace">
+            <link rel="shortcut icon"
+                  type="image/x-icon"
+                  href="/jss_login_ui/static/src/img/jss_logo.png"/>
+        </xpath>
+    </template>
+
+
+
+
+
+
+    <template id="custom_login_layout"
+              inherit_id="web.login_layout"
+              name="JSS Corporate Login Layout">
+
+        <xpath expr="//div[hasclass('container') and hasclass('py-5')]" position="replace">
+
+            <main class="jss-login-page">
+
+                <!-- Login Card -->
+                <section class="jss-login-card">
+
+                    <div class="jss-login-brand-panel">
+
+                        <div class="jss-brand-header">
+                            <div class="jss-company-logo">
+                                <img t-attf-src="/web/binary/company_logo{{ '?dbname=' + db if db else '' }}"
+                                     alt="Company Logo"/>
+                            </div>
+
+                            <div class="jss-company-name">
+                                <h1>JSS Aviation Engineering &amp; Maintenance Pvt. Ltd.</h1>
+                            </div>
+                        </div>
+
+                       <div class="jss-brand-content">
+
+                            <p class="jss-eyebrow">
+                                AVIATION ENGINEERING &amp; MAINTENANCE
+                            </p>
+
+                            <h3>
+                                Excellence in<br/>
+                                Aviation Maintenance.
+                            </h3>
+
+                            <p class="jss-brand-description">
+                                One integrated platform to manage aircraft maintenance,
+                                engineering operations, spare parts and technical resources
+                                with accuracy and efficiency.
+                            </p>
+
+                            <div class="jss-feature-heading">
+                                OUR CORE CAPABILITIES
+                            </div>
+
+                            <ul class="jss-feature-list">
+                                <li>Aircraft Maintenance</li>
+                                <li>Material Management</li>
+                                <li>Spare Parts &amp; Inventory</li>
+                                <li>Work Order Control</li>
+                                <li>Technical Records</li>
+                                <li>Quality Assurance</li>
+                            </ul>
+
+                        </div>
+
+                        <div class="jss-brand-footer">
+                            Secure Business Management
+                        </div>
+
+                    </div>
+
+                    <!-- Login Form -->
+                    <div class="jss-login-form-panel">
+                        <div class="jss-login-form-inner">
+                            <t t-out="0"/>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Partners Section -->
+                <section class="jss-partners-section">
+
+                    <h2>Our Partners</h2>
+
+                    <div class="jss-marquee">
+
+                        <div class="jss-marquee-track">
+
+                            <!-- First Set -->
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/arrow.avif"
+                                     alt="Partner 1"/>
+                            </div>
+
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/akasha.webp"
+                                     alt="Partner 2"/>
+                            </div>
+
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/indigo.webp"
+                                     alt="Partner 3"/>
+                            </div>
+
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/spicejet.jpg"
+                                     alt="Partner 4"/>
+                            </div>
+
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/startair.jpg"
+                                     alt="Partner 5"/>
+                            </div>
+
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/vistara.jpg"
+                                     alt="Partner 6"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/air_india.png"
+                                     alt="Partner 7"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/nepal.png"
+                                     alt="Partner 8"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/test.png"
+                                     alt="Partner 9"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/om.avif"
+                                     alt="Partner 10"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/sarthi.avif"
+                                     alt="Partner 11"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/sudan.avif"
+                                     alt="Partner 12"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/falcon.avif"
+                                     alt="Partner 13"/>
+                            </div>
+
+
+                            <!-- Duplicate Set for Infinite Marquee -->
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/arrow.avif"
+                                     alt="Partner 1"/>
+                            </div>
+
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/akasha.webp"
+                                     alt="Partner 2"/>
+                            </div>
+
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/indigo.webp"
+                                     alt="Partner 3"/>
+                            </div>
+
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/spicejet.jpg"
+                                     alt="Partner 4"/>
+                            </div>
+
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/startair.jpg"
+                                     alt="Partner 5"/>
+                            </div>
+
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/vistara.jpg"
+                                     alt="Partner 6"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/air_india.png"
+                                     alt="Partner 7"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/nepal.png"
+                                     alt="Partner 8"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/test.png"
+                                     alt="Partner 9"/>
+                            </div>
+                             <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/om.avif"
+                                     alt="Partner 10"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/sarthi.avif"
+                                     alt="Partner 11"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/sudan.avif"
+                                     alt="Partner 12"/>
+                            </div>
+                            <div class="jss-partner-logo">
+                                <img src="/jss_login_ui/static/src/img/falcon.avif"
+                                     alt="Partner 13"/>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </xpath>
+
+    </template>
+
+</odoo>

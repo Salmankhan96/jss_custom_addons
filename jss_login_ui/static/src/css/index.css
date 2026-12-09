@@ -1,0 +1,436 @@
+
+.jss-login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    padding: 32px 18px;
+    background: linear-gradient(135deg, #eef3f9 0%, #2985e9 100%);
+    box-sizing: border-box;
+}
+
+.jss-login-card {
+    width: min(1080px, 100%);
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1fr 0.88fr;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 22px 65px rgba(22, 42, 68, 0.16);
+}
+
+.jss-login-brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38px;
+    color: #fff;
+    background: linear-gradient(145deg, #102b4e 0%, #164c78 100%);
+}
+
+.jss-brand-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.jss-company-logo {
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.jss-company-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.jss-company-name h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 19px;
+    line-height: 1.45;
+    font-weight: 700;
+}
+
+.jss-brand-content {
+    max-width: 430px;
+    margin: 55px 0;
+}
+
+.jss-eyebrow {
+    margin-bottom: 14px;
+    color: #9fc8eb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.jss-brand-content h2 {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 700;
+}
+
+.jss-brand-description {
+    color: #d5e3f0;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.jss-feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+    margin: 34px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.jss-feature-list li {
+    position: relative;
+    padding-left: 25px;
+    color: #f0f6fb;
+    font-size: 14px;
+}
+
+.jss-feature-list li:before {
+    position: absolute;
+    left: 0;
+    content: "✓";
+    color: #75d6b0;
+    font-weight: 700;
+}
+
+.jss-brand-footer {
+    color: #b9cfe1;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* Login Form */
+
+.jss-login-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    background: #fff;
+}
+
+.jss-login-form-inner {
+    width: 100%;
+    max-width: 360px;
+}
+
+.jss-login-form-inner .oe_login_form,
+.jss-login-form-inner form {
+    width: 100%;
+}
+
+.jss-login-form-inner h1,
+.jss-login-form-inner h2,
+.jss-login-form-inner h3 {
+    margin-bottom: 26px;
+    color: #172b43;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.jss-login-form-inner label {
+    color: #34465b;
+    font-weight: 600;
+}
+
+.jss-login-form-inner .form-control {
+    min-height: 48px;
+    border: 1px solid #d8e0e9;
+    border-radius: 9px;
+    box-shadow: none;
+}
+
+.jss-login-form-inner .form-control:focus {
+    border-color: #2876b8;
+    box-shadow: 0 0 0 3px rgba(40, 118, 184, 0.12);
+}
+
+.jss-login-form-inner button[type="submit"],
+.jss-login-form-inner .btn-primary {
+    min-height: 48px;
+    border: 0;
+    border-radius: 9px;
+    background: #164c78;
+    color: #fff;
+    font-weight: 700;
+}
+
+.jss-login-form-inner button[type="submit"]:hover,
+.jss-login-form-inner .btn-primary:hover {
+    background: #103b60;
+}
+
+.jss-login-form-inner a {
+    color: #17649c;
+}
+
+/* Hide Don't have an account / Signup */
+
+.jss-login-form-inner a[href*="/web/signup"],
+.jss-login-form-inner a[href*="signup"] {
+    display: none !important;
+}
+
+/* =====================================
+   PARTNERS SECTION
+===================================== */
+
+.jss-partners-section {
+    width: min(1080px, 100%);
+    overflow: hidden;
+    padding: 15px 0 22px;
+    background: #fff;
+    border-radius: 12px;
+    margin-top:-21px;
+}
+
+.jss-partners-section h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 25px;
+}
+
+/* Marquee Container */
+
+.jss-marquee {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Moving Track */
+
+.jss-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: jss-marquee-scroll 30s linear infinite;
+}
+
+/* Pause on Hover */
+
+.jss-marquee:hover .jss-marquee-track {
+    animation-play-state: paused;
+}
+
+/* Partner Logos */
+
+.jss-partner-logo {
+    width: 180px;
+    height: 74px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+}
+
+.jss-partner-logo img {
+    max-width: 100%;
+    max-height: 75px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Right to Left Animation */
+
+@keyframes jss-marquee-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 767.98px) {
+
+    .jss-login-page {
+        min-height: 100vh;
+        padding: 14px;
+        gap: 25px;
+    }
+
+    .jss-login-card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        border-radius: 16px;
+    }
+
+    .jss-login-brand-panel {
+        min-height: 300px;
+        padding: 28px;
+    }
+
+    .jss-brand-content {
+        margin: 35px 0 20px;
+    }
+
+    .jss-brand-content h2 {
+        font-size: 32px;
+    }
+
+    .jss-feature-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .jss-login-form-panel {
+        padding: 34px 26px;
+    }
+
+    .jss-company-name h1 {
+        font-size: 15px;
+    }
+
+    .jss-company-logo {
+        width: 60px;
+        height: 60px;
+        flex-basis: 60px;
+    }
+
+    .jss-partners-section h2 {
+        font-size: 22px;
+    }
+
+    .jss-partner-logo {
+        width: 130px;
+        height: 80px;
+        padding: 10px;
+    }
+
+    .jss-partner-logo img {
+        max-height: 55px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .jss-feature-list {
+        grid-template-columns: 1fr;
+    }
+
+    .jss-brand-header {
+        align-items: flex-start;
+    }
+}
+
+
+/* Professional Aviation Branding */
+
+.jss-brand-content {
+    max-width: 460px;
+    margin: 45px 0;
+}
+
+.jss-eyebrow {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #8ec9f5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+}
+
+.jss-brand-content h2 {
+    margin: 0 0 22px;
+    color: #ffffff;
+    font-size: clamp(30px, 3.2vw, 40px);
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+
+.jss-brand-description {
+    max-width: 420px;
+    margin-bottom: 30px;
+    color: #d2e2f0;
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+.jss-feature-heading {
+    margin-bottom: 18px;
+    color: #8ec9f5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.jss-feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 15px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.jss-feature-list li {
+    position: relative;
+    padding-left: 25px;
+    color: #f0f6fb;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.jss-feature-list li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #65dfb1;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+    .jss-brand-content {
+        margin: 30px 0 20px;
+    }
+
+    .jss-brand-content h2 {
+        font-size: 30px;
+    }
+
+    .jss-brand-description {
+        font-size: 14px;
+    }
+
+    .jss-feature-list {
+        gap: 14px 10px;
+    }
+}

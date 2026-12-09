@@ -1,0 +1,64 @@
+/* =====================================
+   JSS CORPORATE FORM THEME
+   ===================================== */
+
+/* All Form Fields */
+.o_form_view .o_wrap_input {
+    background-color: #F1F5F9 !important;
+    border-radius: 4px;
+}
+
+/* Input Fields */
+.o_form_view input,
+.o_form_view textarea,
+.o_form_view select {
+    background-color: #F1F5F9 !important;
+    color: #334155 !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 4px;
+    padding: 6px 8px;
+}
+
+/* Field Focus */
+.o_form_view input:focus,
+.o_form_view textarea:focus,
+.o_form_view select:focus {
+    background-color: #EFF6FF !important;
+    border: 1px solid #2563EB !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.10);
+}
+
+/* Readonly Fields */
+.o_form_view .o_field_widget {
+    color: #334155;
+}
+
+/* Field Labels */
+.o_form_view .o_form_label {
+    color: #1E293B;
+    font-weight: 500;
+}
+
+/* Notebook Fields */
+.o_form_view .o_notebook .o_wrap_input {
+    background-color: #F1F5F9 !important;
+}
+
+
+/* Blue Checkbox Tick - Odoo 18 */
+
+.o_web_client input[type="checkbox"]:checked,
+.o_web_client .form-check-input:checked {
+    background-color: #2563EB !important;
+    border-color: #2563EB !important;
+    accent-color: #2563EB !important;
+}
+
+/* Checkbox focus */
+.o_web_client input[type="checkbox"]:focus {
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.20) !important;
+}
+
+
+
+
