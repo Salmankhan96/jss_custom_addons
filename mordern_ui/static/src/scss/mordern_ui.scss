@@ -1,0 +1,222 @@
+
+.o_web_client {
+
+    background: #f5f5f5 !important;
+
+    font-family:
+        Inter,
+        sans-serif;
+
+    color: #1f2937;
+}
+
+ /* Smooth Global Animation */
+* {
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease;
+}
+
+ /* =========================================================
+    NAVBAR
+ ========================================================= */
+
+.o_main_navbar {
+
+//     background: #89d3a4 !important;
+    background: #104090 !important;
+
+    height: 52px !important;
+    }
+
+
+ /* Logo / App Name */
+
+.o_main_navbar .o_menu_brand {
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+//     color: #1f2937 !important;
+    color: white !important;
+}
+.o_main_navbar .o_nav_entry {
+    font-size: 14px;
+
+    font-weight: 700;
+    border-radius: 12px;
+
+//     color: #1f2937 !important;
+    color: white !important;
+    }
+
+.o_main_navbar .dropdown-toggle{
+    font-size: 14px;
+
+    font-weight: 700;
+
+//     color: #1f2937 !important;
+    color: white !important;
+    }
+
+
+
+/* =========================================================
+   DROPDOWN
+========================================================= */
+
+.dropdown-menu {
+
+    border-radius: 16px !important;
+
+    border: none !important;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.08);
+
+}
+
+/* Dropdown Item */
+
+.dropdown-item {
+
+    padding: 10px 16px;
+
+    transition: all .2s ease;
+}
+
+ /* Hover */
+
+.dropdown-item:hover {
+
+    background: #f3f4f6;
+
+    color: #111827;
+}
+
+
+
+/* =========================================================
+   CURRENT ARROW BUTTON
+========================================================= */
+
+.o_arrow_button_current {
+
+    background : #714B67 !important;
+
+    color: white !important;
+
+    border-color: #714B67 !important;
+
+    box-shadow:
+        0 4px 10px rgba(111,75,104,0.25);
+
+    font-weight: 600;
+}
+
+.btn-primary {
+
+    background: #004d2f !important;
+
+    color: white !important;
+}
+
+ /* Hover */
+
+.btn-primary:hover {
+
+    background: #006b42 !important;
+
+    transform: translateY(-1px);
+}
+
+.form-control {
+
+    border-radius: 12px !important;
+
+    border:
+        1px solid #d1d5db !important;
+
+    height: 42px;
+
+    box-shadow: none !important;
+}
+
+ /* Focus */
+
+.form-control:focus {
+
+//     border-color: #89d3a4 !important;
+    border-color: #104090 !important;
+
+    box-shadow:
+        0 0 0 4px rgba(137,211,164,0.2) !important;
+}
+
+/* =========================================================
+    TABLES
+ ========================================================= */
+
+.table {
+
+    background: white;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    border:
+        1px solid #e5e7eb;
+}
+
+
+ /* Table Header */
+
+.table thead {
+
+    background: #f9fafb;
+}
+
+ /* Hover */
+
+.table tbody tr:hover {
+
+    background: #f3f4f6;
+}
+
+.o_form_sheet_bg {
+    background-color:#89d3a4;
+    }
+
+.nav-link {
+    color:black;
+    font-weight:bold;
+    }
+
+
+a {
+    color: #017e84 !important;
+    }
+
+.o_field_widget{
+     color: #017e84 !important;
+    }
+
+
+
+.o_form_view .o_form_uri > span:first-child {
+  color: black !important;
+}
+
+.o_stat_value{
+    color:black !important;
+    }
+
+.o_form_sheet{
+    border-radius:19px !important;
+    margin-bottom:10px !important;
+    }
