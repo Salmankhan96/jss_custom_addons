@@ -159,7 +159,7 @@
                                         <div style="position:relative;z-index:1;width:100%;border:1px solid #000;padding:5px;min-height:80px;box-sizing:border-box;">
                                             <strong>12. Remarks:</strong>
                                             <br/>
-                                            <div t-out="doc.remark"/>
+                                            <div t-out="o.remark"/>
                                         </div>
 
                                         <!-- CERTIFICATION SECTION -->
