@@ -26,8 +26,8 @@
     <!-- Part CMM Master -->
     <menuitem id="menu_part_cmm_master" name="Part CMM Ref" parent="menu_jss_maintenance_root" action="action_part_cmm_reference" sequence="20"/>
 
-     <!-- Serial Master -->
-    <menuitem id="menu_serial_master" name="Serial Master" parent="menu_jss_maintenance_root" action="action_serial_master" sequence="30"/>
+     <!-- Serial Master Hide-->
+<!--    <menuitem id="menu_serial_master" name="Serial Master" parent="menu_jss_maintenance_root" action="action_serial_master" sequence="30"/>-->
 
     <!-- Work Order -->
     <menuitem id="menu_maintenance_work_order" name="Work Order" parent="menu_jss_maintenance_root" action="action_jss_work_order" sequence="40"/>
