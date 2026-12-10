@@ -217,6 +217,25 @@
                             </td>
                         </tr>
 
+            <!-- COMPANY LOGO WATERMARK -->
+                    <div t-if="doc.company_id.watermark_logo"
+                         style="position:absolute;
+                                top:25%;
+                                left:0;
+                                width:100%;
+                                text-align:center;
+                                z-index:0;
+                                pointer-events:none;">
+
+                        <img t-att-src="image_data_uri(doc.company_id.watermark_logo)"
+                             style="width:750px;
+                                    max-width:75%;
+                                    height:auto;
+                                    opacity:0.30;
+                                    -webkit-filter:grayscale(100%);
+                                    filter:grayscale(100%);"/>
+                    </div>
+
                         <!-- CONDITIONS -->
                         <tr>
                             <td colspan="4"
@@ -227,7 +246,7 @@
 
                         <tr>
                             <td colspan="4"
-                                style="border:1px solid #000;height:150px;vertical-align:top;padding:5px;">
+                                style="border:1px solid #000;height:180px;vertical-align:top;padding:5px;">
                                 <span t-field="doc.conditions"/>
                             </td>
                         </tr>
@@ -242,15 +261,14 @@
 
                         <tr>
                             <td colspan="4"
-                                style="border:1px solid #000;height:150px;vertical-align:top;padding:5px;">
+                                style="border:1px solid #000;height:180px;vertical-align:top;padding:5px;">
                                 <span t-field="doc.work_performed"/>
                             </td>
                         </tr>
 
                         <!-- APPROVED PERSON -->
                         <tr>
-                            <td colspan="4"
-                                style="border:1px solid #000;height:130px;padding:8px;vertical-align:middle;">
+                            <td colspan="4" style="border:1px solid #000;height:130px;vertical-align:bottom;">
                                 <strong>Certifying Staff/Approved Person:</strong>
                             </td>
                         </tr>
