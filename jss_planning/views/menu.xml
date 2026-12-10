@@ -16,6 +16,13 @@
               action="jss_planning.action_customers"
               sequence="20"/>
 
+    <!-- Part Master -->
+    <menuitem id="menu_part_master"
+              name="Part Master"
+              parent="menu_jss_planning_root"
+              action="jss_maintenance.action_part_master"
+              sequence="21"/>
+
 
     <!-- WORK ORDER -->
     <menuitem id="menu_maintenance_work_order"
