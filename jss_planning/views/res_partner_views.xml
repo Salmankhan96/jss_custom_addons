@@ -112,11 +112,20 @@
 <!--    Contact end here-->
 
 <!--    Invisible Apps menu-->
-  <record id="base.menu_management" model="ir.ui.menu">
+   <record id="base.menu_management" model="ir.ui.menu">
         <field name="active" eval="True"/>
         <field name="groups_id"
                eval="[(6, 0, [ref('jss_maintenance.group_show_apps_menu')])]"/>
     </record>
 <!--    Apps end here-->
+
+<!--    Employee Menu Invisible-->
+    <record id="hr.menu_hr_root" model="ir.ui.menu">
+        <field name="active" eval="True"/>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system'),ref('jss_maintenance.hr_user')])]"/>
+    </record>
+
+    hr.menu_hr_root
+<!--    Employee End here-->
 
 </odoo>

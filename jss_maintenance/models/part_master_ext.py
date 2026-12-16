@@ -14,7 +14,10 @@ class ProductTemplate(models.Model):
     product_part_id = fields.Many2one('product.part.type',string="Part Type")
     release_note = fields.Char(string="Release Note C/ Of C")
 
-
+    @api.onchange('name')
+    def update_nomenclatures(self):
+        for rec in self:
+            rec.nomenclatures = rec.name
 
 
 

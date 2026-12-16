@@ -10,6 +10,7 @@
         'account',
         'product',
         'jss_maintenance',
+        'hr'
     ],
 
     'data': [
