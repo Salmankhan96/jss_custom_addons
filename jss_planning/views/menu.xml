@@ -23,6 +23,12 @@
               action="jss_maintenance.action_part_master"
               sequence="21"/>
 
+    <!-- Part CMM Ref  -->
+    <menuitem id="menu_part_cmm_master"
+              name="Part CMM Ref"
+              parent="menu_jss_planning_root"
+              action="jss_maintenance.action_part_cmm_reference"
+              sequence="22"/>
 
     <!-- WORK ORDER -->
     <menuitem id="menu_maintenance_work_order"
