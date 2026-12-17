@@ -70,6 +70,7 @@ class JssWorkOrder(models.Model):
             ('inspected', 'Inspected/Tested'),
             ('overhauled', 'Overhauled'),
             ('repaired', 'Repaired'),
+            ('inspection', 'Inspection'),
             ('modified', 'Modified'),
         ],
         string='Order Type', tracking=True)

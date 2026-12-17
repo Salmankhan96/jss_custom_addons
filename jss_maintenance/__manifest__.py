@@ -8,6 +8,7 @@
         # Security
         'security/ir.model.access.csv',
         'security/users_role.xml',
+        'security/ir_rule.xml',
 
         # Data
         'data/sequence.xml',

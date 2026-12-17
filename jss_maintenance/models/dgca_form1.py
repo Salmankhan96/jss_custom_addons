@@ -30,6 +30,13 @@ class CAForm1(models.Model):
     ], string='Status', default='draft', tracking=True)
 
     edit = fields.Boolean(string='Edit',default=True)
+    work_status = fields.Selection(
+        string='Work Order Status',
+        related='work_order_id.order_type',
+        store=True
+    )
+
+
 
 
     def action_print_ca_form1(self):
@@ -114,6 +121,7 @@ class CAForm1Line(models.Model):
             ('inspected', 'Inspected/Tested'),
             ('overhauled', 'Overhauled'),
             ('repaired', 'Repaired'),
+            ('inspection', 'Inspection'),
             ('modified', 'Modified'),
         ],
         string='Work Order Type',tracking=True)

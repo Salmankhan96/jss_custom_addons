@@ -10,6 +10,7 @@
                 <field name="tracking_no"/>
                 <field name="work_order_id"/>
                 <field name="date"/>
+                <field name="work_status"/>
                 <field name="user_certifying_staff_id"/>
             </list>
         </field>
@@ -22,7 +23,7 @@
         <field name="arch" type="xml">
             <form string="CA Form1">
                  <header>
-                    <button name="action_print_ca_form1" string="Print CA FORM 1" type="object" class="btn-primary" icon="fa-eye"/>
+                    <button name="action_print_ca_form1" string="Print CA FORM 1" type="object" invisible="status in ['done']" class="btn-primary" icon="fa-eye"/>
                      <button name="action_done" string="Done" type="object" class="btn-success" icon="fa-check-circle" invisible="status in ['done']"/>
                       <field name="status" widget="statusbar" statusbar_visible="draft,done"/>
                  </header>
