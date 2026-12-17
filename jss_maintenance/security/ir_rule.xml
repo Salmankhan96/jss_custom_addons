@@ -14,4 +14,21 @@
             (4, ref('jss_maintenance.quality_user'))
         ]"/>
     </record>
+
+
+    <record id="rule_ca_form1_user_wise" model="ir.rule">
+        <field name="name">CA Form1: User Wise Access</field>
+        <field name="model_id" ref="model_ca_form1"/>
+
+        <field name="domain_force">
+            [('issue_by', '=', user.id)]
+        </field>
+
+        <field name="groups" eval="[
+            (4, ref('jss_maintenance.planning_user')),
+            (4, ref('jss_maintenance.maintenance_user')),
+            (4, ref('jss_maintenance.store_user')),
+            (4, ref('jss_maintenance.quality_user'))
+        ]"/>
+    </record>
 </odoo>

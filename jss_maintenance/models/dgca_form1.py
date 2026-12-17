@@ -11,7 +11,12 @@ class CAForm1(models.Model):
     tracking_no = fields.Char(string='Form Tracking Number',readonly=True,copy=False,default='New')
     work_order_id = fields.Many2one('jss.work.order',string='Work Order')
     date = fields.Date(string='Date',default=lambda self: fields.Date.today())
-    # user_id = fields.Many2one('res.users',string='Name',default=lambda self: self.env.user)
+    issue_by = fields.Many2one(
+        'res.users',
+        string='Issued By',
+        default=lambda self: self.env.user,
+        tracking=True
+    )
     user_certifying_staff_id = fields.Many2one('user.stamp',string='Certifying Staff')
     remark = fields.Html(string='Remarks')
     company_id = fields.Many2one('res.company', string='Company', default=lambda self: self.env.company)
