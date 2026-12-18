@@ -58,12 +58,28 @@ class JssWorkOrder(models.Model):
 
     return_reason = fields.Text(string='Return As It Is Reason',tracking=True,)
 
-    street = fields.Char(string='Street')
-    street2 = fields.Char(string='Street 2')
-    city = fields.Char(string='City')
-    zip = fields.Char(string='Zip')
-    state_id = fields.Many2one('res.country.state', string="State", domain="[('country_id.code', '=', 'IN')]")
-    country_id = fields.Many2one('res.country', string='Country')
+    street = fields.Char(string='Street', default='C29, Sector-88')
+    street2 = fields.Char(string='Street 2', default='Gautam Buddha Nagar')
+    city = fields.Char(string='City', default='Noida')
+    zip = fields.Char(string='Zip', default='201301')
+
+    state_id = fields.Many2one(
+        'res.country.state',
+        string="State",
+        domain="[('country_id.code', '=', 'IN')]",
+        default=lambda self: self.env['res.country.state'].search([
+            ('name', '=', 'Uttar Pradesh'),
+            ('country_id.code', '=', 'IN')
+        ], limit=1)
+    )
+
+    country_id = fields.Many2one(
+        'res.country',
+        string='Country',
+        default=lambda self: self.env['res.country'].search([
+            ('code', '=', 'IN')
+        ], limit=1)
+    )
 
     order_type = fields.Selection(
         selection=[
