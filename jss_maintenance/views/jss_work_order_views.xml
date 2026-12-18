@@ -14,7 +14,7 @@
                 <field name="product_id" string="Part No."/>
                 <field name="serial_no"/>
                 <field name="quantity"/>
-                <field name="partner_id"/>
+                <field name="partner_id" optional="hide"/>
                 <field name="ro_so_po_no" string="RO Number"/>
                 <field name="state"
                        string="W.O Status"
@@ -106,8 +106,7 @@
                         </group>
 
                         <group col="2">
-                            <field name="accept_by"
-                                   readonly="edit == False"/>
+                            <field name="accept_by_id" options='{"no_open": True, "no_create": True}' readonly="edit == False"/>
                         </group>
                     </group>
 

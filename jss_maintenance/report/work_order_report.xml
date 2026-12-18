@@ -53,7 +53,7 @@
                                 RO/SO/PO No.<br></br>
                                 Date
                             </td>
-                            <td style="width:37%;border:1px solid #000;padding:4px;">
+                            <td style="width:37%;border:1px solid #000;padding:4px; text-align:center;">
                                 <span t-field="doc.ro_so_po_no"/><br></br>
                                 <span t-field="doc.ro_so_po_date"/>
                             </td>
@@ -72,7 +72,7 @@
                             <td style="border:1px solid #000;padding:4px;font-weight:bold;">
                                 Work order Date
                             </td>
-                            <td style="border:1px solid #000;padding:4px;">
+                            <td style="border:1px solid #000;padding:4px;text-align:center;">
                                 <span t-field="doc.work_order_date"/>
                             </td>
                         </tr>
@@ -89,7 +89,7 @@
                             <td style="border:1px solid #000;padding:4px;font-weight:bold;">
                                 Serial No
                             </td>
-                            <td style="border:1px solid #000;padding:4px;">
+                            <td style="border:1px solid #000;padding:4px;text-align:center;">
                                 <span t-field="doc.serial_no"/>
                             </td>
                         </tr>
@@ -106,7 +106,7 @@
                             <td style="border:1px solid #000;padding:4px;font-weight:bold;">
                                 Qty.
                             </td>
-                            <td style="border:1px solid #000;padding:4px;">
+                            <td style="border:1px solid #000;padding:4px;text-align:center;">
                                 <span t-field="doc.quantity"/>
                             </td>
                         </tr>
@@ -134,7 +134,7 @@
                             <td style="border:1px solid #000;padding:4px;font-weight:bold;">
                                 Manufacturer
                             </td>
-                            <td style="border:1px solid #000;padding:4px;">
+                            <td style="border:1px solid #000;padding:4px;text-align:center;">
                                 <span t-esc="doc.manufacturer or '-------'"/>
                             </td>
                         </tr>
@@ -172,7 +172,7 @@
                                 (Certifying staff)
                             </td>
                             <td style="width:37%;border:1px solid #000;padding:4px;">
-                                <span t-field="doc.accept_by"/>
+                                <span t-field="doc.accept_by_id.name"/>
                             </td>
                         </tr>
 

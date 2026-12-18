@@ -32,7 +32,7 @@ class JssWorkOrder(models.Model):
     quantity = fields.Char(string='Qty',tracking=True,default=1)
     reason_removal = fields.Text(string='Reason for removal')
     issue_by = fields.Many2one('res.users',string='Issued By',default=lambda self: self.env.user)
-    accept_by = fields.Char(string='Accepted By')
+    accept_by_id = fields.Many2one('user.stamp',string='Accepted By')
     company_id = fields.Many2one('res.company',string='Company',default=lambda self: self.env.company)
     state = fields.Selection([
             ('open', 'Open'),
@@ -155,7 +155,7 @@ class JssWorkOrder(models.Model):
                 work_order_type = vals.get('work_order_type')
                 sequence_code = sequence_codes.get(work_order_type)
                 if sequence_code:
-                    vals['order_no'] = self.env['ir.sequence'].next_by_code(sequence_code)
+                    vals['order_no'] = self.env['ir.sequence'].next_by_code(sequence_code,fields.Date.today())
         return super().create(vals_list)
 
     def action_print_work_order(self):

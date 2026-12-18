@@ -47,7 +47,7 @@
 
                         <group string="AMO Details">
                             <field name="aircraft_type"/>
-                            <field name="work_order_id"/>
+                            <field name="work_order_id"  options='{"no_open": True, "no_create": True}'/>
                             <field name="issue_date"/>
                         </group>
                     </group>
@@ -59,7 +59,7 @@
                                 <list editable="bottom">
                                     <field name="sr_no"/>
                                     <field name="product_id"/>
-                                    <field name="description"/>
+                                    <field name="description" optional="hide"/>
                                     <field name="product_qty"/>
                                 </list>
                             </field>

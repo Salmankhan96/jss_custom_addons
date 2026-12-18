@@ -5,51 +5,91 @@
     <record id="seq_jss_work_order_cb" model="ir.sequence">
         <field name="name">JSS Work Order - CB</field>
         <field name="code">jss.work.order.cb</field>
-        <field name="prefix">JSS/WO/CB/2026 -</field>
+        <field name="prefix">JSS/WO/CB/%(range_year)s -</field>
         <field name="padding">4</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
+        <field name="use_date_range">True</field>
     </record>
 
     <!-- SFTY Sequence -->
     <record id="seq_jss_work_order_sfty" model="ir.sequence">
         <field name="name">JSS Work Order - SFTY</field>
         <field name="code">jss.work.order.sfty</field>
-        <field name="prefix">JSS/WO/SFTY/2026 -</field>
+        <field name="prefix">JSS/WO/SFTY/%(range_year)s -</field>
         <field name="padding">4</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
+        <field name="use_date_range">True</field>
+
     </record>
 
     <!-- AV Sequence -->
     <record id="seq_jss_work_order_av" model="ir.sequence">
         <field name="name">JSS Work Order - AV</field>
         <field name="code">jss.work.order.av</field>
-        <field name="prefix">JSS/WO/AV/2026 -</field>
+        <field name="prefix">JSS/WO/AV/%(range_year)s -</field>
         <field name="padding">4</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
+        <field name="use_date_range">True</field>
     </record>
 
      <!-- W&B Sequence -->
     <record id="seq_jss_work_order" model="ir.sequence">
         <field name="name">JSS Work Order</field>
         <field name="code">jss.work.order</field>
-        <field name="prefix">JSS/WO/W&amp;B/2026 - </field>
+        <field name="prefix">JSS/WO/W&amp;B/%(range_year)s - </field>
         <field name="padding">4</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
+        <field name="use_date_range">True</field>
     </record>
 
 
      <!-- DGCA Form Sequence -->
-    <record id="seq_dgca_form1" model="ir.sequence">
-        <field name="name">DGCA FORM1</field>
-        <field name="code">ca.form1.sequence</field>
-        <field name="prefix">JSS/DGCA/2026 - </field>
+    <!-- Cabin -->
+    <record id="seq_ca_form_cb" model="ir.sequence">
+        <field name="name">DGCA FORM1 - Cabin</field>
+        <field name="code">ca.form1.cb</field>
+        <field name="prefix">JSS/DGCA/%(range_year)s - </field>
         <field name="padding">4</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+    <!-- Safety -->
+    <record id="seq_ca_form_sfty" model="ir.sequence">
+        <field name="name">DGCA FORM1 - Safety</field>
+        <field name="code">ca.form1.sfty</field>
+        <field name="prefix">JSS/DGCA/%(range_year)s - </field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+    <!-- Airworthiness -->
+    <record id="seq_ca_form_av" model="ir.sequence">
+        <field name="name">DGCA FORM1 - Airworthiness</field>
+        <field name="code">ca.form1.av</field>
+        <field name="prefix">JSS/DGCA/%(range_year)s - </field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+    <!-- Wheel & Break -->
+    <record id="seq_ca_form_wb" model="ir.sequence">
+        <field name="name">DGCA FORM1 - Wheel &amp; Break</field>
+        <field name="code">ca.form1.wb</field>
+        <field name="prefix">JSS/DGCA/%(range_year)s - </field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+        <field name="implementation">no_gap</field>
+        <field name="use_date_range">True</field>
     </record>
 
 <!--    Requisition Form Sequence-->
