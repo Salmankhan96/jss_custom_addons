@@ -43,6 +43,7 @@
               name="Attached List"
               parent="menu_jss_planning_root"
               action="jss_planning.action_cabin_attached"
+              groups="jss_maintenance.group_show_menu_for_cabin"
               sequence="31"/>
 
 

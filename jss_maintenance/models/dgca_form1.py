@@ -49,8 +49,10 @@ class CAForm1(models.Model):
         self.env['user.model.access'].check_print_permission('ca.form1')
         return self.env.ref('jss_maintenance.action_report_ca_form1').report_action(self)
 
+
     def action_done(self):
         for rec in self:
+
             if rec.tracking_no == 'New':
                 rec.tracking_no = self.env['ir.sequence'].next_by_code(
                     'ca.form1.sequence'
@@ -61,10 +63,29 @@ class CAForm1(models.Model):
             })
 
             if rec.work_order_id:
-                rec.work_order_id.write({
-                    'edit': False,
-                    'state': 'close',
-                })
+                work_order = rec.work_order_id
+
+                # Get all Done CA Forms
+                ca_forms = self.env['ca.form1'].search([
+                    ('work_order_id', '=', work_order.id),
+                    ('status', '=', 'done'),
+                ])
+
+                # Calculate total CA Form quantity
+                total_ca_qty = sum(
+                    float(qty or 0)
+                    for qty in ca_forms.mapped('line_ids.quantity')
+                )
+
+                # Work Order quantity
+                work_order_qty = float(work_order.quantity or 0)
+
+                # Compare quantities
+                if total_ca_qty >= work_order_qty:
+                    work_order.write({
+                        'edit': False,
+                        'state': 'close',
+                    })
 
     @api.model_create_multi
     def create(self, vals_list):
