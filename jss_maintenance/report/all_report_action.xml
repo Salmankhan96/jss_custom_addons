@@ -9,6 +9,7 @@
         <field name="report_name">jss_maintenance.jss_work_order_report</field>
         <field name="report_file">jss_maintenance.jss_work_order_report</field>
         <field name="binding_type">report</field>
+        <field name="print_report_name">'Work Order' + ' - ' + (object.serial_no or "")</field>
     </record>
 
 

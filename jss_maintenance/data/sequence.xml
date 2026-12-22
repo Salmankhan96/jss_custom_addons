@@ -72,7 +72,7 @@
 
     <!-- Airworthiness -->
     <record id="seq_ca_form_av" model="ir.sequence">
-        <field name="name">DGCA FORM1 - Airworthiness</field>
+        <field name="name">DGCA FORM1 - Avionics</field>
         <field name="code">ca.form1.av</field>
         <field name="prefix">JSS/DGCA/%(range_year)s - </field>
         <field name="padding">4</field>
