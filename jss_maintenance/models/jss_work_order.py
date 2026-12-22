@@ -83,13 +83,15 @@ class JssWorkOrder(models.Model):
 
     order_type = fields.Selection(
         selection=[
-            ('inspected', 'Inspected/Tested'),
-            ('overhauled', 'Overhauled'),
-            ('repaired', 'Repaired'),
-            ('inspection', 'Inspection'),
-            ('modified', 'Modified'),
+            ('inspected', 'INSPECTION/TESTING'),
+            ('overhauled', 'OVERHAUL'),
+            ('repaired', 'REPAIR'),
+            ('repair_test', 'REPAIR/FABRICATION'),
+            ('inspection', 'INSPECTION'),
+            ('modified', 'MODIFIED'),
+            ('capacity_test', 'CAPACITY TEST'),
         ],
-        string='Order Type', tracking=True)
+        string='Order Type', tracking=True,required=True)
 
 
     def action_create_indent(self):

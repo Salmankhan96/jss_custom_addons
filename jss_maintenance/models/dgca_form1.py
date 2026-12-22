@@ -17,7 +17,7 @@ class CAForm1(models.Model):
         default=lambda self: self.env.user,
         tracking=True
     )
-    user_certifying_staff_id = fields.Many2one('user.stamp',string='Certifying Staff')
+    user_certifying_staff_id = fields.Many2one('user.stamp',string='Certifying Staff',required=True)
     remark = fields.Html(string='Remarks')
     company_id = fields.Many2one('res.company', string='Company', default=lambda self: self.env.company)
     approval_id = fields.Many2one('approval.number', string='Approval Number')
@@ -55,22 +55,17 @@ class CAForm1(models.Model):
 
             if rec.tracking_no == 'New':
 
-                sequence_codes = {
-                    'cb': 'ca.form1.cb',
-                    'sfty': 'ca.form1.sfty',
-                    'av': 'ca.form1.av',
-                    'wb': 'ca.form1.wb',
-                }
+                work_order_type = rec.work_order_id.work_order_type
 
-                sequence_code = sequence_codes.get(
-                    rec.work_order_id.work_order_type
-                )
+                if work_order_type == 'wb':
+                    sequence_code = 'ca.form1.wb'
+                else:
+                    sequence_code = 'ca.form1.sequence'
 
-                if sequence_code:
-                    rec.tracking_no = self.env['ir.sequence'].next_by_code(
-                        sequence_code,
-                        sequence_date=rec.date or fields.Date.today()
-                    ) or 'New'
+                rec.tracking_no = self.env['ir.sequence'].next_by_code(
+                    sequence_code,
+                    sequence_date=rec.date or fields.Date.today()
+                ) or 'New'
 
             rec.write({
                 'status': 'done',
@@ -245,11 +240,13 @@ class CAForm1Line(models.Model):
 
     work_status = fields.Selection(
         selection=[
-            ('inspected', 'Inspected/Tested'),
-            ('overhauled', 'Overhauled'),
-            ('repaired', 'Repaired'),
-            ('inspection', 'Inspection'),
-            ('modified', 'Modified'),
+            ('inspected', 'INSPECTION/TESTING'),
+            ('overhauled', 'OVERHAUL'),
+            ('repaired', 'REPAIR'),
+            ('repair_test', 'REPAIR/FABRICATION'),
+            ('inspection', 'INSPECTION'),
+            ('modified', 'MODIFIED'),
+            ('capacity_test', 'CAPACITY TEST'),
         ],
         string='Work Order Type',
         tracking=True

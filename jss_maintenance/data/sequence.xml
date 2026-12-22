@@ -48,33 +48,12 @@
 
 
      <!-- DGCA Form Sequence -->
-    <!-- Cabin -->
-    <record id="seq_ca_form_cb" model="ir.sequence">
-        <field name="name">DGCA FORM1 - Cabin</field>
-        <field name="code">ca.form1.cb</field>
-        <field name="prefix">JSS/DGCA/%(range_year)s - </field>
-        <field name="padding">4</field>
-        <field name="number_increment">1</field>
-        <field name="implementation">no_gap</field>
-        <field name="use_date_range">True</field>
-    </record>
 
-    <!-- Safety -->
-    <record id="seq_ca_form_sfty" model="ir.sequence">
-        <field name="name">DGCA FORM1 - Safety</field>
-        <field name="code">ca.form1.sfty</field>
-        <field name="prefix">JSS/DGCA/%(range_year)s - </field>
-        <field name="padding">4</field>
-        <field name="number_increment">1</field>
-        <field name="implementation">no_gap</field>
-        <field name="use_date_range">True</field>
-    </record>
-
-    <!-- Airworthiness -->
+    <!-- All CA Sequence -->
     <record id="seq_ca_form_av" model="ir.sequence">
-        <field name="name">DGCA FORM1 - Avionics</field>
-        <field name="code">ca.form1.av</field>
-        <field name="prefix">JSS/DGCA/%(range_year)s - </field>
+        <field name="name">CA Form 1</field>
+        <field name="code">ca.form1.sequence</field>
+        <field name="prefix">JSS/DGCA/%(year)s/</field>
         <field name="padding">4</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
