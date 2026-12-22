@@ -85,7 +85,8 @@ class JssWorkOrder(models.Model):
         selection=[
             ('inspected', 'INSPECTION/TESTING'),
             ('overhauled', 'OVERHAUL'),
-            ('repaired', 'REPAIR'),
+            ('repaired', 'REPAIRED'),
+            ('repair', 'REPAIR'),
             ('repair_test', 'REPAIR/FABRICATION'),
             ('inspection', 'INSPECTION'),
             ('modified', 'MODIFIED'),
