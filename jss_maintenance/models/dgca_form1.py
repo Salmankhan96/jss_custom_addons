@@ -69,7 +69,7 @@ class CAForm1(models.Model):
 
             rec.write({
                 'status': 'done',
-                'edit': False
+                # 'edit': False
             })
 
             if not rec.work_order_id:
