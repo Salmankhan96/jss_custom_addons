@@ -6,7 +6,7 @@
         <field name="name">JSS Work Order - CB</field>
         <field name="code">jss.work.order.cb</field>
         <field name="prefix">JSS/WO/CB/%(range_year)s -</field>
-        <field name="padding">4</field>
+        <field name="padding">3</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
         <field name="use_date_range">True</field>
@@ -17,7 +17,7 @@
         <field name="name">JSS Work Order - SFTY</field>
         <field name="code">jss.work.order.sfty</field>
         <field name="prefix">JSS/WO/SFTY/%(range_year)s -</field>
-        <field name="padding">4</field>
+        <field name="padding">3</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
         <field name="use_date_range">True</field>
@@ -29,7 +29,7 @@
         <field name="name">JSS Work Order - AV</field>
         <field name="code">jss.work.order.av</field>
         <field name="prefix">JSS/WO/AV/%(range_year)s -</field>
-        <field name="padding">4</field>
+        <field name="padding">3</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
         <field name="use_date_range">True</field>
@@ -40,7 +40,7 @@
         <field name="name">JSS Work Order</field>
         <field name="code">jss.work.order</field>
         <field name="prefix">JSS/WO/W&amp;B/%(range_year)s - </field>
-        <field name="padding">4</field>
+        <field name="padding">3</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
         <field name="use_date_range">True</field>
@@ -54,7 +54,7 @@
         <field name="name">CA Form 1</field>
         <field name="code">ca.form1.sequence</field>
         <field name="prefix">JSS/DGCA/%(year)s/</field>
-        <field name="padding">4</field>
+        <field name="padding">3</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
         <field name="use_date_range">True</field>
@@ -65,7 +65,7 @@
         <field name="name">DGCA FORM1 - Wheel &amp; Break</field>
         <field name="code">ca.form1.wb</field>
         <field name="prefix">JSS/DGCA/%(range_year)s - </field>
-        <field name="padding">4</field>
+        <field name="padding">3</field>
         <field name="number_increment">1</field>
         <field name="implementation">no_gap</field>
         <field name="use_date_range">True</field>
@@ -76,7 +76,7 @@
         <field name="name">Requisition Slip</field>
         <field name="code">requisition.slip</field>
         <field name="prefix"></field>
-        <field name="padding">5</field>
+        <field name="padding">4</field>
     </record>
 
 <!--    Shop report sequence-->
