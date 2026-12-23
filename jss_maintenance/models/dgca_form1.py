@@ -49,9 +49,13 @@ class CAForm1(models.Model):
         self.env['user.model.access'].check_print_permission('ca.form1')
         return self.env.ref('jss_maintenance.action_report_ca_form1').report_action(self)
 
-
     def action_done(self):
+
         for rec in self:
+
+            # ==================================
+            # STEP 1: GENERATE SEQUENCE
+            # ==================================
 
             if rec.tracking_no == 'New':
 
@@ -67,9 +71,12 @@ class CAForm1(models.Model):
                     sequence_date=rec.date or fields.Date.today()
                 ) or 'New'
 
+            # ==================================
+            # STEP 2: UPDATE STATUS
+            # ==================================
+
             rec.write({
                 'status': 'done',
-                # 'edit': False
             })
 
             if not rec.work_order_id:
@@ -77,18 +84,25 @@ class CAForm1(models.Model):
 
             work_order = rec.work_order_id
 
-            # Get all Done CA Forms
+            # ==================================
+            # STEP 3: GET ALL DONE CA FORMS
+            # ==================================
+
             ca_forms = self.env['ca.form1'].search([
                 ('work_order_id', '=', work_order.id),
                 ('status', '=', 'done'),
             ])
 
-            # CASE 1: Normal Work Order
-            if work_order.work_order_type != 'cb':
+            # ==================================
+            # STEP 4: CHECK PRODUCT
+            # ==================================
 
+            if work_order.product_id.name != 'AS PER ATTACHED LIST':
+
+                # Normal Product: All CA Form quantities
                 total_ca_qty = sum(
-                    float(qty or 0)
-                    for qty in ca_forms.mapped('line_ids.quantity')
+                    float(line.quantity or 0)
+                    for line in ca_forms.mapped('line_ids')
                 )
 
                 # Work Order quantity
@@ -101,11 +115,11 @@ class CAForm1(models.Model):
                         'state': 'close',
                     })
 
-            # CASE 2: Cabin Work Order
             else:
 
-                if work_order.product_id.name != 'AS PER ATTACHED LIST':
-                    continue
+                # ==================================
+                # STEP 5: ATTACHED LIST VALIDATION
+                # ==================================
 
                 attached_lists = self.env['cabin.attached'].search([
                     ('work_order_id', '=', work_order.id)
@@ -114,10 +128,12 @@ class CAForm1(models.Model):
                 if not attached_lists:
                     continue
 
-                # Required quantity product-wise
                 required_qty = {}
+                completed_qty = {}
 
+                # Required Quantity
                 for attached in attached_lists:
+
                     for line in attached.line_ids:
 
                         if not line.product_id:
@@ -130,9 +146,7 @@ class CAForm1(models.Model):
                                 + float(line.product_qty or 0)
                         )
 
-                # Completed quantity product-wise
-                completed_qty = {}
-
+                # Completed Quantity
                 for line in ca_forms.mapped('line_ids'):
 
                     if not line.product_id:
@@ -147,8 +161,8 @@ class CAForm1(models.Model):
 
                 # Check all products
                 all_completed = bool(required_qty) and all(
-                    completed_qty.get(product_id, 0) >= required_qty
-                    for product_id, required_qty in required_qty.items()
+                    completed_qty.get(product_id, 0) >= required
+                    for product_id, required in required_qty.items()
                 )
 
                 if all_completed:
@@ -157,30 +171,43 @@ class CAForm1(models.Model):
                         'state': 'close',
                     })
 
+
+
     @api.model_create_multi
     def create(self, vals_list):
         res = super().create(vals_list)
         return res
 
+
     @api.onchange('work_order_id')
     def _onchange_work_order_id(self):
+
         self.line_ids = [(5, 0, 0)]
 
         if not self.work_order_id:
             return
 
-        # Update address fields from Work Order
-        self.street = self.work_order_id.street
-        self.street2 = self.work_order_id.street2
-        self.city = self.work_order_id.city
-        self.zip = self.work_order_id.zip
-        self.state_id = self.work_order_id.state_id.id
-        self.country_id = self.work_order_id.country_id.id
+        work_order = self.work_order_id
 
-        # Store Requisition Validation
-        if self.work_order_id.order_type != 'inspected':
+        # ==================================
+        # STEP 1: UPDATE ADDRESS
+        # ==================================
+
+        self.street = work_order.street
+        self.street2 = work_order.street2
+        self.city = work_order.city
+        self.zip = work_order.zip
+        self.state_id = work_order.state_id.id
+        self.country_id = work_order.country_id.id
+
+        # ==================================
+        # STEP 2: STORE REQUISITION
+        # ==================================
+
+        if work_order.order_type != 'inspected':
+
             store_req = self.env['requisition.slip'].search([
-                ('work_order_id', '=', self.work_order_id.id)
+                ('work_order_id', '=', work_order.id)
             ], limit=1)
 
             if not store_req:
@@ -188,17 +215,100 @@ class CAForm1(models.Model):
                     "Please create Store Requisition first!!"
                 )
 
-        # Update Product Lines
-        product = self.work_order_id.product_id
+        product = work_order.product_id
 
-        if product and product.name != 'AS PER ATTACHED LIST':
+        if not product:
+            return
+
+        # ==================================
+        # CASE 1: NORMAL PRODUCT
+        # ==================================
+
+        if product.name != 'AS PER ATTACHED LIST':
+
+            # Calculate already used quantity
+            ca_lines = self.env['ca.form1.line'].search([
+                ('form_id.work_order_id', '=', work_order.id),
+                ('form_id.status', '=', 'done'),
+            ])
+
+            used_qty = sum(
+                float(line.quantity or 0)
+                for line in ca_lines
+            )
+
+            remaining_qty = float(work_order.quantity or 0) - used_qty
+
+            if remaining_qty <= 0:
+                raise ValidationError(
+                    "Work Order quantity has already been completed!"
+                )
+
             self.line_ids = [(0, 0, {
                 'sr_no': '1',
                 'product_id': product.id,
-                'quantity': self.work_order_id.quantity,
-                'serial_no': self.work_order_id.serial_no or 'NA',
-                'work_status': self.work_order_id.order_type or 'NA',
+                'quantity': remaining_qty,
+                'serial_no': work_order.serial_no or 'NA',
+                'work_status': work_order.order_type or 'NA',
             })]
+
+        # ==================================
+        # CASE 2: AS PER ATTACHED LIST
+        # ==================================
+
+        else:
+
+            attached_lists = self.env['cabin.attached'].search([
+                ('work_order_id', '=', work_order.id)
+            ])
+
+            if not attached_lists:
+                raise ValidationError(
+                    "Please create Attached List first!"
+                )
+
+            lines = []
+            sr_no = 1
+
+            for attached in attached_lists:
+
+                for line in attached.line_ids:
+
+                    # Already used quantity product-wise
+                    ca_lines = self.env['ca.form1.line'].search([
+                        ('form_id.work_order_id', '=', work_order.id),
+                        ('form_id.status', '=', 'done'),
+                        ('product_id', '=', line.product_id.id),
+                    ])
+
+                    used_qty = sum(
+                        float(ca_line.quantity or 0)
+                        for ca_line in ca_lines
+                    )
+
+                    remaining_qty = (
+                            float(line.product_qty or 0) - used_qty
+                    )
+
+                    if remaining_qty <= 0:
+                        continue
+
+                    lines.append((0, 0, {
+                        'sr_no': str(sr_no),
+                        'product_id': line.product_id.id,
+                        'quantity': remaining_qty,
+                        'serial_no': 'NA',
+                        'work_status': work_order.order_type or 'NA',
+                    }))
+
+                    sr_no += 1
+
+            if not lines:
+                raise ValidationError(
+                    "All Attached List quantities have been completed!"
+                )
+
+            self.line_ids = lines
 
 
 
@@ -266,13 +376,47 @@ class CAForm1Line(models.Model):
                 continue
 
             # ==================================
-            # CASE 1: CABIN WORK ORDER
+            # STEP 1: CHECK WORK ORDER TYPE
             # ==================================
-            if work_order.work_order_type == 'cb':
 
-                # Only As Per Attached List Work Orders
-                if work_order.product_id.name != 'AS PER ATTACHED LIST':
-                    continue
+            if work_order.work_order_type not in ('cb', 'wb', 'av', 'sfty'):
+                continue
+
+            # ==================================
+            # STEP 2: CHECK PRODUCT NAME
+            # ==================================
+
+            if work_order.product_id.name != 'AS PER ATTACHED LIST':
+
+                # Match with Work Order Quantity
+
+                ca_lines = self.search([
+                    ('form_id.work_order_id', '=', work_order.id),
+                ])
+
+                total_ca_qty = sum(
+                    float(line.quantity or 0)
+                    for line in ca_lines
+                )
+
+                work_order_qty = float(work_order.quantity or 0)
+
+                if total_ca_qty > work_order_qty:
+                    raise ValidationError(
+                        "Work Order Quantity Exceeded!\n\n"
+                        f"Work Order Quantity: {work_order_qty}\n"
+                        f"CA Form Total Quantity: {total_ca_qty}\n"
+                        f"Remaining Quantity: "
+                        f"{work_order_qty - (total_ca_qty - float(rec.quantity or 0))}\n\n"
+                        "You cannot create CA Form quantity greater "
+                        "than Work Order quantity."
+                    )
+
+            else:
+
+                # ==================================
+                # STEP 3: MATCH WITH ATTACHED LIST
+                # ==================================
 
                 if not rec.product_id:
                     continue
@@ -284,18 +428,19 @@ class CAForm1Line(models.Model):
 
                 if not attached_lists:
                     raise ValidationError(
-                        "Please create Cabin Attached List first!"
+                        "Please create Attached List first!"
                     )
 
-                # Find selected product in Attached List
-                attached_lines = attached_lists.mapped('line_ids').filtered(
+                attached_lines = attached_lists.mapped(
+                    'line_ids'
+                ).filtered(
                     lambda line: line.product_id.id == rec.product_id.id
                 )
 
                 if not attached_lines:
                     raise ValidationError(
                         f"Product {rec.product_id.name} is not available "
-                        "in Cabin Attached List!"
+                        "in Attached List!"
                     )
 
                 # Attached quantity
@@ -317,42 +462,14 @@ class CAForm1Line(models.Model):
 
                 if total_ca_qty > allowed_qty:
                     raise ValidationError(
-                        "Cabin Attached List Quantity Exceeded!\n\n"
+                        "Attached List Quantity Exceeded!\n\n"
                         f"Part No.: {rec.product_id.name}\n"
                         f"Attached Quantity: {allowed_qty}\n"
                         f"CA Form Total Quantity: {total_ca_qty}\n"
                         f"Remaining Quantity: "
                         f"{allowed_qty - (total_ca_qty - float(rec.quantity or 0))}\n\n"
-                        "You cannot create CA Form quantity greater than "
-                        "the Cabin Attached List quantity."
-                    )
-
-            # ==================================
-            # CASE 2: WHEEL & BREAK WORK ORDER
-            # ==================================
-            elif work_order.work_order_type == 'wb':
-
-                # Get all CA Form lines for this Work Order
-                ca_lines = self.search([
-                    ('form_id.work_order_id', '=', work_order.id),
-                ])
-
-                total_ca_qty = sum(
-                    float(line.quantity or 0)
-                    for line in ca_lines
-                )
-
-                work_order_qty = float(work_order.quantity or 0)
-
-                if total_ca_qty > work_order_qty:
-                    raise ValidationError(
-                        "Work Order Quantity Exceeded!\n\n"
-                        f"Work Order Quantity: {work_order_qty}\n"
-                        f"CA Form Total Quantity: {total_ca_qty}\n"
-                        f"Remaining Quantity: "
-                        f"{work_order_qty - (total_ca_qty - float(rec.quantity or 0))}\n\n"
-                        "You cannot create CA Form quantity greater than "
-                        "Work Order quantity."
+                        "You cannot create CA Form quantity greater "
+                        "than Attached List quantity."
                     )
 
 
