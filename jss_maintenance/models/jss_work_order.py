@@ -83,8 +83,10 @@ class JssWorkOrder(models.Model):
 
     order_type = fields.Selection(
         selection=[
-            ('inspected', 'INSPECTION/TESTING'),
-            ('overhauled', 'OVERHAUL'),
+            ('inspection_test', 'INSPECTION/TESTING'),
+            ('inspected', 'INSPECTED/TESTED'),
+            ('overhauled', 'OVERHAULED'),
+            ('overhaul', 'OVERHAUL'),
             ('repaired', 'REPAIRED'),
             ('repair', 'REPAIR'),
             ('repair_test', 'REPAIR/FABRICATION'),
