@@ -242,7 +242,9 @@ class CAForm1(models.Model):
                 for line in ca_lines
             )
 
-            remaining_qty = float(work_order.quantity or 0) - used_qty
+            remaining_qty = float(work_order.quantity or 0) - float(used_qty or 0)
+
+            remaining_qty_display = f"{remaining_qty:02.0f}"
 
             if remaining_qty <= 0:
                 raise ValidationError(
@@ -252,7 +254,7 @@ class CAForm1(models.Model):
             self.line_ids = [(0, 0, {
                 'sr_no': '1',
                 'product_id': product.id,
-                'quantity': remaining_qty,
+                'quantity': remaining_qty_display,
                 'serial_no': work_order.serial_no or 'NA',
                 'work_status': work_order.order_type or 'NA',
             })]

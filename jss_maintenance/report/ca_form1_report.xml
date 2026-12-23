@@ -93,27 +93,27 @@
                                 <!-- WATERMARK SECTION -->
                                 <div style="position:relative;width:100%;">
 
-                                    <div t-if="o.company_id.watermark_logo"
-                                         style="position:absolute;
-                                                top:0;
-                                                right:0;
-                                                bottom:0;
-                                                left:0;
-                                                text-align:center;
-                                                z-index:2;
-                                                pointer-events:none;">
+<!--                                    <div t-if="o.company_id.watermark_logo"-->
+<!--                                         style="position:absolute;-->
+<!--                                                top:0;-->
+<!--                                                right:0;-->
+<!--                                                bottom:0;-->
+<!--                                                left:0;-->
+<!--                                                text-align:center;-->
+<!--                                                z-index:2;-->
+<!--                                                pointer-events:none;">-->
 
-                                        <img t-att-src="image_data_uri(o.company_id.watermark_logo)"
-                                             style="position:absolute;
-                                                    top:30%;
-                                                    left:50%;
-                                                    width:750px;
-                                                    max-width:95%;
-                                                    height:auto;
-                                                    margin-left:-375px;
-                                                    margin-top:-75px;
-                                                    opacity:0.10;"/>
-                                    </div>
+<!--                                        <img t-att-src="image_data_uri(o.company_id.watermark_logo)"-->
+<!--                                             style="position:absolute;-->
+<!--                                                    top:30%;-->
+<!--                                                    left:50%;-->
+<!--                                                    width:750px;-->
+<!--                                                    max-width:95%;-->
+<!--                                                    height:auto;-->
+<!--                                                    margin-left:-375px;-->
+<!--                                                    margin-top:-75px;-->
+<!--                                                    opacity:0.2;"/>-->
+<!--                                    </div>-->
 
                                     <div style="position:relative;z-index:1;">
 
@@ -173,7 +173,7 @@
                                             <table style="width:100%;border-collapse:collapse;">
                                                 <tr>
 
-                                                    <td style="width:50%;border:1px solid #000;padding:10px;vertical-align:top;position:relative;height:30px;background-color:white;">
+                                                    <td style="width:50%;border:1px solid #000;padding:10px;vertical-align:top;position:relative;height:30px;background-color:#c4c1c0;">
 
                                                         <strong>
                                                             13 a. Certifies that the items identified above were manufactured in conformity to:
@@ -240,12 +240,12 @@
 
                                                 <tr style="height:60px;">
 
-                                                    <td style="width:25%;height:60px;border:1px solid #000;padding:10px;vertical-align:top;background-color:white;">
+                                                    <td style="width:25%;height:60px;border:1px solid #000;padding:10px;vertical-align:top;background-color:#c4c1c0;">
                                                         <strong>13 b. Authorized Signature</strong>
                                                         <div style="height:30px;"></div>
                                                     </td>
 
-                                                    <td style="width:25%;height:60px;border:1px solid #000;padding:10px;vertical-align:top;text-align:center;background-color:white;">
+                                                    <td style="width:25%;height:60px;border:1px solid #000;padding:10px;vertical-align:top;text-align:center;background-color:#c4c1c0;">
                                                         <strong>13 c. Approval/Authorisation Number</strong>
                                                         <div style="height:30px;"></div>
                                                     </td>
@@ -296,13 +296,13 @@
 
                                                 <tr>
 
-                                                    <td style="width:25%;border:1px solid #000;padding:10px;text-align:left;height:60px;background-color:white;">
+                                                    <td style="width:25%;border:1px solid #000;padding:10px;text-align:left;height:60px;background-color:#c4c1c0;">
                                                         <strong>13 d. Name</strong>
                                                         <br/>
                                                         <div style="height:20px;"></div>
                                                     </td>
 
-                                                    <td style="width:25%;border:1px solid #000;padding:10px;text-align:left;height:60px;background-color:white;">
+                                                    <td style="width:25%;border:1px solid #000;padding:10px;text-align:left;height:60px;background-color:#c4c1c0;">
                                                         <strong>13 e. Date(dd/mm/yyyy)</strong>
                                                         <br/>
                                                         <div style="height:20px;"></div>
