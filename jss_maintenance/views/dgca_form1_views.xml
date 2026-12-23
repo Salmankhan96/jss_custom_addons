@@ -23,7 +23,7 @@
         <field name="arch" type="xml">
             <form string="CA Form1">
                  <header>
-                    <button name="action_print_ca_form1" string="Print CA FORM 1" type="object" invisible="status in ['draft']" class="btn-primary" icon="fa-eye"/>
+                    <button name="action_preview_ca_from1" string="Preview CA FORM 1" type="object" invisible="status in ['draft']" class="btn-primary" icon="fa-eye"/>
                      <button name="action_done" string="Done" type="object" class="btn-success" icon="fa-check-circle" invisible="status in ['done']"/>
                       <field name="status" widget="statusbar" statusbar_visible="draft,done"/>
                  </header>

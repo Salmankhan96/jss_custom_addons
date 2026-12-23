@@ -179,10 +179,6 @@ class JssWorkOrder(models.Model):
                     vals['order_no'] = self.env['ir.sequence'].next_by_code(sequence_code,fields.Date.today())
         return super().create(vals_list)
 
-    def action_print_work_order(self):
-        self.ensure_one()
-        self.env['user.model.access'].check_print_permission('jss.work.order')
-        return self.env.ref('jss_maintenance.action_report_jss_work_order').report_action(self)
 
 
     @api.onchange('product_id')
@@ -215,6 +211,16 @@ class JssWorkOrder(models.Model):
             },
         }
 
+    def action_work_order_preview(self):
+        self.ensure_one()
+        self.env['user.model.access'].check_print_permission('jss.work.order')
+        report = self.env.ref('jss_maintenance.action_report_jss_work_order')
+        url = f"/report/pdf/{report.report_name}/{self.id}"
+        return {
+            'type': 'ir.actions.act_url',
+            'url': url,
+            'target': 'new',
+        }
 
 
 class WorkOrderConditionLine(models.Model):

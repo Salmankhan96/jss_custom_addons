@@ -43,11 +43,16 @@ class CAForm1(models.Model):
 
 
 
-
-    def action_print_ca_form1(self):
+    def action_preview_ca_from1(self):
         self.ensure_one()
-        self.env['user.model.access'].check_print_permission('ca.form1')
-        return self.env.ref('jss_maintenance.action_report_ca_form1').report_action(self)
+        self.env['user.model.access'].check_print_permission('jss.work.order')
+        report = self.env.ref('jss_maintenance.action_report_ca_form1')
+        url = f"/report/pdf/{report.report_name}/{self.id}"
+        return {
+            'type': 'ir.actions.act_url',
+            'url': url,
+            'target': 'new',
+        }
 
     def action_done(self):
 
