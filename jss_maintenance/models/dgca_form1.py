@@ -359,6 +359,7 @@ class CAForm1Line(models.Model):
         selection=[
             ('inspection_test', 'INSPECTION/TESTING'),
             ('inspected', 'INSPECTED/TESTED'),
+            ('inspect', 'INSPECTED'),
             ('overhauled', 'OVERHAULED'),
             ('overhaul', 'OVERHAUL'),
             ('repaired', 'REPAIRED'),
