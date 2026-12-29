@@ -96,6 +96,44 @@
     </record>
 
 
+<!--    Search View -->
+    <record id="view_ca_form1_search" model="ir.ui.view">
+        <field name="name">ca.form1.search</field>
+        <field name="model">ca.form1</field>
+        <field name="arch" type="xml">
+            <search string="Search CA Form1">
+
+                <!-- Search Fields -->
+                <field name="tracking_no"/>
+                <field name="work_order_id"/>
+                <field name="serial_no"/>
+                <field name="user_certifying_staff_id"/>
+
+                <!-- Group By -->
+                <group expand="0" string="Group By">
+
+                    <filter name="group_tracking_no"
+                            string="Tracking Number"
+                            context="{'group_by': 'tracking_no'}"/>
+
+                    <filter name="group_work_order"
+                            string="Work Order"
+                            context="{'group_by': 'work_order_id'}"/>
+
+                    <filter name="group_serial_no"
+                            string="Serial/Batch No"
+                            context="{'group_by': 'serial_no'}"/>
+
+                    <filter name="group_certifying_staff"
+                            string="Certifying Staff"
+                            context="{'group_by': 'user_certifying_staff_id'}"/>
+
+                </group>
+
+            </search>
+        </field>
+    </record>
+
     <!-- ========================= -->
     <!-- CA Form1 Action -->
     <!-- ========================= -->
@@ -105,6 +143,7 @@
         <field name="res_model">ca.form1</field>
         <field name="view_mode">list,form</field>
         <field name="view_id" ref="view_ca_form1_list"/>
+        <field name="search_view_id" ref="view_ca_form1_search"/>
     </record>
 
 
