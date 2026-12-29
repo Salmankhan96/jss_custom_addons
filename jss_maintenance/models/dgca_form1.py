@@ -206,6 +206,11 @@ class CAForm1(models.Model):
         return res
 
 
+    def write(self,vals):
+        res = super().write(vals)
+        return res
+
+
     @api.onchange('work_order_id')
     def _onchange_work_order_id(self):
 
