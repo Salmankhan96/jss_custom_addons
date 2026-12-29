@@ -6,6 +6,7 @@ class CAForm1(models.Model):
     _name = 'ca.form1'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'CA Form1'
+    _order = 'id desc'
     _rec_name = 'tracking_no'
 
     tracking_no = fields.Char(string='Form Tracking Number',readonly=True,copy=False,default='New')
