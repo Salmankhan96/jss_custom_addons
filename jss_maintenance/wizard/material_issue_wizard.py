@@ -1,7 +1,10 @@
+import logging
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_compare
 
+
+_logger = logging.getLogger(__name__)
 
 class MaterialIssueWizard(models.TransientModel):
     _name = 'material.issue.wizard'
@@ -227,13 +230,11 @@ class MaterialIssueWizard(models.TransientModel):
         req = self.requisition_line_id
 
         if not req:
-            raise UserError(
-                _('Requisition line was not found.')
-            )
+            raise UserError(_('Requisition line was not found.'))
 
         if req.issue:
             raise UserError(
-                _('Material Issue has already been completed for this line.')
+                _('Material Issue has already been completed.')
             )
 
         if req.issue_qty <= 0:
@@ -241,46 +242,32 @@ class MaterialIssueWizard(models.TransientModel):
                 _('Please enter Issue Quantity greater than zero.')
             )
 
-        company = (
-                req.requisition_id.company_id
-                or self.env.company
-        )
+        company = req.requisition_id.company_id or self.env.company
 
-        # =========================================================
-        # 1. FIND INTERNAL TRANSFER OPERATION TYPE
-        # =========================================================
+        # ---------------------------------------------------------
+        # 1. GET OUTGOING OPERATION TYPE
+        # ---------------------------------------------------------
 
         picking_type = self.env['stock.picking.type'].search([
             ('code', '=', 'outgoing'),
-            ('company_id', '=', company.id),
+            ('company_id', 'in', [company.id, False]),
         ], limit=1)
 
         if not picking_type:
-            picking_type = self.env['stock.picking.type'].search([
-                ('code', '=', 'outgoing'),
-                '|',
-                ('company_id', '=', company.id),
-                ('company_id', '=', False),
-            ], limit=1)
-
-        if not picking_type:
             raise UserError(
-                _('Internal Transfer operation type was not found.')
+                _('Outgoing operation type was not found.')
             )
 
         source_root = picking_type.default_location_src_id
 
         if not source_root:
             raise UserError(
-                _(
-                    'Source location is not configured for '
-                    'Internal Transfer operation type.'
-                )
+                _('Source location is not configured.')
             )
 
-        # =========================================================
-        # 2. GET SELECTED STOCK QUANT
-        # =========================================================
+        # ---------------------------------------------------------
+        # 2. GET SELECTED QUANT
+        # ---------------------------------------------------------
 
         selected_quant = self._get_selected_quant(
             stock_line,
@@ -297,12 +284,12 @@ class MaterialIssueWizard(models.TransientModel):
 
         if not source_location:
             raise UserError(
-                _('Source location was not found for the selected stock.')
+                _('Source location was not found.')
             )
 
-        # =========================================================
-        # 3. CHECK LIVE AVAILABLE QUANTITY
-        # =========================================================
+        # ---------------------------------------------------------
+        # 3. CHECK AVAILABLE STOCK
+        # ---------------------------------------------------------
 
         live_available_qty = self._get_live_available_qty(
             stock_line,
@@ -317,39 +304,37 @@ class MaterialIssueWizard(models.TransientModel):
                 precision_rounding=rounding,
         ) < 0:
             raise UserError(_(
-                'Selected source/lot does not have enough stock.\n\n'
+                'Insufficient stock!\n\n'
                 'Product: %s\n'
-                'Issue Quantity: %s\n'
-                'Available Quantity: %s\n'
-                'Source Location: %s'
+                'Required: %s\n'
+                'Available: %s'
             ) % (
                                 req.product_id.display_name,
                                 req.issue_qty,
                                 live_available_qty,
-                                source_location.display_name,
                             ))
 
-        # =========================================================
-        # 4. CUSTOMER / DESTINATION LOCATION
-        # =========================================================
+        # ---------------------------------------------------------
+        # 4. CUSTOMER LOCATION
+        # ---------------------------------------------------------
 
         partner = req.requisition_id.partner_id
 
         if not partner:
             raise UserError(
-                _('Please select a customer on the Requisition Slip.')
+                _('Please select a customer.')
             )
 
         destination_location = partner.property_stock_customer
 
         if not destination_location:
-            raise UserError(_(
-                'Customer stock location was not found for %s.'
-            ) % partner.display_name)
+            raise UserError(
+                _('Customer destination location was not found.')
+            )
 
-        # =========================================================
-        # 5. CREATE INTERNAL TRANSFER
-        # =========================================================
+        # ---------------------------------------------------------
+        # 5. CREATE PICKING
+        # ---------------------------------------------------------
 
         picking = self.env['stock.picking'].create({
             'picking_type_id': picking_type.id,
@@ -375,14 +360,9 @@ class MaterialIssueWizard(models.TransientModel):
             'work_order_id': req.requisition_id.work_order_id.id,
         })
 
-        if not picking:
-            raise UserError(
-                _('Internal Transfer could not be created.')
-            )
-
-        # =========================================================
+        # ---------------------------------------------------------
         # 6. CREATE STOCK MOVE
-        # =========================================================
+        # ---------------------------------------------------------
 
         move = self.env['stock.move'].create({
             'name': req.product_id.display_name,
@@ -400,25 +380,30 @@ class MaterialIssueWizard(models.TransientModel):
             ),
         })
 
-        if not move:
-            raise UserError(
-                _('Stock move could not be created.')
-            )
-
-        # =========================================================
+        # ---------------------------------------------------------
         # 7. CONFIRM PICKING
-        # =========================================================
+        # ---------------------------------------------------------
 
         picking.action_confirm()
 
-        # =========================================================
-        # 8. CREATE MOVE LINE
-        # =========================================================
+        # ---------------------------------------------------------
+        # 8. CHECK EXISTING MOVE LINES
+        # ---------------------------------------------------------
 
-        move_line = self.env['stock.move.line'].create({
-            'picking_id': picking.id,
-            'move_id': move.id,
-            'company_id': company.id,
+        existing_lines = move.move_line_ids
+
+        if len(existing_lines) > 1:
+            raise UserError(_(
+                'Multiple stock move lines were generated automatically.\n'
+                'Move ID: %s\n'
+                'Move Line Count: %s\n'
+                'Please check stock reservation before proceeding.'
+            ) % (
+                                move.id,
+                                len(existing_lines),
+                            ))
+
+        line_values = {
             'product_id': req.product_id.id,
             'product_uom_id': req.product_id.uom_id.id,
             # Source
@@ -441,186 +426,77 @@ class MaterialIssueWizard(models.TransientModel):
                 if stock_line.owner_id
                 else False
             ),
-        })
+        }
 
-        if not move_line:
-            raise UserError(
-                _('Stock move line could not be created.')
+        if existing_lines:
+            move_line = existing_lines[0]
+
+            move_line.write(line_values)
+
+        else:
+            line_values.update({
+                'picking_id': picking.id,
+                'move_id': move.id,
+                'company_id': company.id,
+            })
+
+            move_line = self.env['stock.move.line'].create(
+                line_values
             )
 
-        # =========================================================
-        # 9. FLUSH DATABASE
-        # =========================================================
+        # ---------------------------------------------------------
+        # 9. VERIFY DONE QUANTITY BEFORE VALIDATION
+        # ---------------------------------------------------------
 
-        self.env.cr.flush()
+        done_qty = sum(
+            move.move_line_ids.mapped('quantity')
+        )
 
-        # =========================================================
+        if float_compare(
+                done_qty,
+                req.issue_qty,
+                precision_rounding=rounding,
+        ) != 0:
+            raise UserError(_(
+                'Done Quantity does not match Issue Quantity.\n\n'
+                'Issue Quantity: %s\n'
+                'Done Quantity: %s'
+            ) % (
+                                req.issue_qty,
+                                done_qty,
+                            ))
+
+        # ---------------------------------------------------------
         # 10. VALIDATE PICKING
-        # =========================================================
+        # ---------------------------------------------------------
 
         result = picking.button_validate()
 
-        # =========================================================
-        # 11. HANDLE VALIDATION RESULTS
-        # =========================================================
-
+        # Do not silently bypass stock validation wizards.
         if isinstance(result, dict):
+            return result
 
-            res_model = result.get('res_model')
+        # ---------------------------------------------------------
+        # 11. VERIFY PICKING STATE
+        # ---------------------------------------------------------
 
-            # -----------------------------------------------------
-            # EXPIRED LOT CONFIRMATION
-            #
-            # IMPORTANT:
-            # expiry.picking.confirmation does NOT return res_id.
-            #
-            # So DON'T browse res_id.
-            #
-            # Directly validate again with skip_expired=True.
-            # -----------------------------------------------------
-
-            if res_model == 'expiry.picking.confirmation':
-
-                result = picking.with_context(
-                    skip_expired=True
-                ).button_validate()
-
-            # -----------------------------------------------------
-            # IMMEDIATE TRANSFER
-            # -----------------------------------------------------
-
-            elif res_model == 'stock.immediate.transfer':
-
-                res_id = result.get('res_id')
-
-                if res_id:
-
-                    wizard = (
-                        self.env['stock.immediate.transfer']
-                        .browse(res_id)
-                        .exists()
-                    )
-
-                    if wizard:
-                        result = wizard.process()
-
-            # -----------------------------------------------------
-            # BACKORDER
-            # -----------------------------------------------------
-
-            elif res_model == 'stock.backorder.confirmation':
-
-                res_id = result.get('res_id')
-
-                if res_id:
-
-                    wizard = (
-                        self.env['stock.backorder.confirmation']
-                        .browse(res_id)
-                        .exists()
-                    )
-
-                    if wizard:
-                        result = wizard.process_cancel_backorder()
-
-        # =========================================================
-        # 12. HANDLE SECOND VALIDATION RESULT
-        # =========================================================
-
-        if isinstance(result, dict):
-
-            res_model = result.get('res_model')
-
-            # If another immediate transfer wizard is returned
-            if res_model == 'stock.immediate.transfer':
-
-                res_id = result.get('res_id')
-
-                if res_id:
-
-                    wizard = (
-                        self.env['stock.immediate.transfer']
-                        .browse(res_id)
-                        .exists()
-                    )
-
-                    if wizard:
-                        result = wizard.process()
-
-            # If backorder wizard is returned
-            elif res_model == 'stock.backorder.confirmation':
-
-                res_id = result.get('res_id')
-
-                if res_id:
-
-                    wizard = (
-                        self.env['stock.backorder.confirmation']
-                        .browse(res_id)
-                        .exists()
-                    )
-
-                    if wizard:
-                        result = wizard.process_cancel_backorder()
-
-        # =========================================================
-        # 13. FLUSH DATABASE AGAIN
-        # =========================================================
-
-        self.env.cr.flush()
-
-        # =========================================================
-        # 14. RELOAD PICKING
-        # =========================================================
-
-        picking = self.env['stock.picking'].browse(
-            picking.id
-        ).exists()
-
-        if not picking:
-            raise UserError(
-                _('Material Issue picking was not found.')
-            )
-
-        # =========================================================
-        # 15. FINAL STATE CHECK
-        # =========================================================
+        picking.invalidate_recordset()
 
         if picking.state != 'done':
-
-            move = self.env['stock.move'].browse(
-                move.id
-            ).exists()
-
-            done_qty = 0.0
-
-            if move:
-                done_qty = sum(
-                    move.move_line_ids.mapped('quantity')
-                )
-
             raise UserError(_(
                 'Material Issue could not be completed.\n\n'
                 'Picking: %s\n'
                 'Picking State: %s\n'
-                'Move State: %s\n'
-                'Issue Quantity: %s\n'
-                'Done Quantity: %s\n'
-                'Source Location: %s\n'
-                'Destination Location: %s'
+                'Move State: %s'
             ) % (
                                 picking.name,
                                 picking.state,
-                                move.state if move else 'N/A',
-                                req.issue_qty,
-                                done_qty,
-                                source_location.display_name,
-                                destination_location.display_name,
+                                move.state,
                             ))
 
-        # =========================================================
-        # 16. UPDATE REQUISITION LINE
-        # =========================================================
+        # ---------------------------------------------------------
+        # 12. UPDATE REQUISITION LINE
+        # ---------------------------------------------------------
 
         req.write({
             'issue_date': fields.Date.context_today(self),
@@ -631,9 +507,11 @@ class MaterialIssueWizard(models.TransientModel):
                 else False
             ),
 
-            'expiry_date': stock_line.lot_id.expiration_date
+            'expiry_date': (
+                stock_line.lot_id.expiration_date
                 if stock_line.lot_id
-                else False,
+                else False
+            ),
 
             'source': (
                 stock_line.source_id.id
@@ -650,9 +528,9 @@ class MaterialIssueWizard(models.TransientModel):
             ),
         })
 
-        # =========================================================
-        # 17. UPDATE REQUISITION STATUS
-        # =========================================================
+        # ---------------------------------------------------------
+        # 13. UPDATE REQUISITION STATUS
+        # ---------------------------------------------------------
 
         requisition = req.requisition_id
 
@@ -664,15 +542,16 @@ class MaterialIssueWizard(models.TransientModel):
                 'edit': False,
                 'issue_by': self.env.user.id,
             })
+
         else:
             requisition.write({
                 'status': 'pending',
                 'issue_by': self.env.user.id,
             })
 
-        # =========================================================
-        # 18. RELOAD SCREEN
-        # =========================================================
+        # ---------------------------------------------------------
+        # 14. RELOAD SCREEN
+        # ---------------------------------------------------------
 
         return {
             'type': 'ir.actions.client',
