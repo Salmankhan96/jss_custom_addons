@@ -40,6 +40,25 @@ class CAForm1(models.Model):
         related='work_order_id.order_type',
         store=True
     )
+    serial_no = fields.Char(
+        string='Serial/Batch No',
+        compute='_compute_serial_no',
+        store=True
+    )
+
+    work_order_type = fields.Selection(
+        related='work_order_id.work_order_type',
+        string='Work Order Type',
+        store=True
+    )
+
+    @api.depends('work_order_type','line_ids','line_ids.serial_no')
+    def _compute_serial_no(self):
+        for rec in self:
+            if rec.work_order_type == 'wb' and len(rec.line_ids) == 1:
+                rec.serial_no = rec.line_ids[0].serial_no
+            else:
+                rec.serial_no = False
 
 
 

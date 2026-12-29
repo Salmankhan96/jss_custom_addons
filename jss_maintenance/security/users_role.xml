@@ -41,6 +41,12 @@
     </record>
 
 
+    <record id="group_show_serial_no_for_wheel" model="res.groups">
+        <field name="name">Show Serial No for Wheel &amp; Break</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+
 
 
 </odoo>

@@ -10,6 +10,7 @@
                 <field name="tracking_no"/>
                 <field name="work_order_id"/>
                 <field name="date"/>
+                <field name="serial_no" readonly="1" groups="base.group_system,jss_maintenance.group_show_serial_no_for_wheel,base."/>
                 <field name="work_status"/>
                 <field name="user_certifying_staff_id"/>
             </list>
