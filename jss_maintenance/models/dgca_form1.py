@@ -19,7 +19,8 @@ class CAForm1(models.Model):
         tracking=True
     )
     user_certifying_staff_id = fields.Many2one('user.stamp',string='Certifying Staff',required=True)
-    remark = fields.Html(string='Remarks')
+    # remark = fields.Html(string='Remarks')
+    remark1 = fields.Text(string='Remarks')
     company_id = fields.Many2one('res.company', string='Company', default=lambda self: self.env.company)
     approval_id = fields.Many2one('approval.number', string='Approval Number')
     line_ids = fields.One2many('ca.form1.line','form_id',string='Lines')
@@ -102,6 +103,7 @@ class CAForm1(models.Model):
 
             rec.write({
                 'status': 'done',
+                'edit': False,
             })
 
             if not rec.work_order_id:

@@ -55,7 +55,8 @@
                     <group></group>
                     <group></group>
                     <group>
-                        <field name="remark" placeholder="Enter remarks..." readonly="edit == False"/>
+<!--                        <field name="remark" placeholder="Enter remarks..." readonly="edit == False"/>-->
+                        <field name="remark1" placeholder="Enter remarks..." readonly="edit == False"/>
                     </group>
 
                     <notebook>
@@ -63,7 +64,7 @@
                             <field name="line_ids" readonly="edit == False">
                                 <list editable="bottom" create="0">
                                     <field name="sr_no" readonly="1"/>
-                                    <field name="product_id"/>
+                                    <field name="product_id" readonly="1"/>
                                     <field name="description" readonly="1" optional="hide"/>
                                     <field name="quantity"/>
                                     <field name="serial_no"/>
