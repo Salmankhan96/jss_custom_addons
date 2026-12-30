@@ -168,7 +168,7 @@ class BinCardWizard(models.TransientModel):
                 return_qty = qty
 
                 work_order_no = (
-                        original_picking.work_order_id.display_name or ''
+                        original_picking.work_order_id.sudo().display_name or ''
                 )
 
                 remarks = 'Material Return'
@@ -232,7 +232,7 @@ class BinCardWizard(models.TransientModel):
                 issue_qty = qty
 
                 work_order_no = (
-                        picking.work_order_id.display_name or ''
+                        picking.work_order_id.sudo().display_name or ''
                 )
 
                 remarks = 'Material Issue'
